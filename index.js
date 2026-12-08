@@ -816,9 +816,6 @@ document.addEventListener("DOMContentLoaded", () => {
       if (target.closest("button")) return { label: sectionDesc || "Select", mode: "hover" };
       if (target.closest(".spotlight-card, .sub-card")) return { label: sectionDesc, mode: "card" };
 
-      if (sectionDesc) return { label: sectionDesc, mode: "" };
-      if (target.closest("footer")) return { label: "Navigation & Partnerships", mode: "" };
-
       return { label: "", mode: "" };
     };
 
