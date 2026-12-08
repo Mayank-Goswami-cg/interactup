@@ -18,6 +18,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
     html.setAttribute("data-theme", next);
     localStorage.setItem("interactup_theme_v2", next);
+    themeToggle.classList.remove("is-switching");
+    void themeToggle.offsetWidth;
+    themeToggle.classList.add("is-switching");
   });
 
   /* ---------------------------------------------------------
@@ -759,23 +762,24 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ---------------------------------------------------------
-     7D. CUSTOM CONTEXT-AWARE ANIMATED CURSOR ("ARO")
+     7D. CUSTOM CONTEXT-AWARE ANIMATED CURSOR (ARROW + SECTION DESC)
      --------------------------------------------------------- */
   const customCursor = document.getElementById("customCursor");
-  const cursorRing = document.getElementById("cursorRing");
   const cursorCore = document.getElementById("cursorCore");
   const cursorLabel = document.getElementById("cursorLabel");
 
-  if (customCursor && cursorRing && cursorCore && cursorLabel && supportsHover && !reducedMotion) {
+  if (customCursor && cursorCore && cursorLabel && supportsHover && !reducedMotion) {
     body.classList.add("has-custom-cursor");
 
     const mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-    const ring = { x: mouse.x, y: mouse.y };
     const labelPos = { x: mouse.x, y: mouse.y };
     let cursorVisible = false;
 
     const getCursorInfo = (target) => {
       if (!target || target === document || target === html) return { label: "", mode: "" };
+
+      const sectionEl = target.closest("section[data-section-desc]");
+      const sectionDesc = sectionEl?.dataset.sectionDesc || "";
 
       if (target.closest('input[type="text"], textarea')) {
         return { label: "Type Message", mode: "hover" };
@@ -786,19 +790,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const explicit = target.closest("[data-cursor]");
       if (explicit) {
-        return { label: explicit.dataset.cursor || "", mode: "hover" };
+        return { label: explicit.dataset.cursor || sectionDesc, mode: "hover" };
       }
 
       if (target.closest("#themeToggle")) return { label: "Switch Theme", mode: "hover" };
       if (target.closest("#skipEntranceBtn")) return { label: "Skip Intro", mode: "hover" };
       if (target.closest("#backToTopBtn")) return { label: "Back to Top", mode: "hover" };
-      if (target.closest("#boothStartBtn")) return { label: "Start 30s Mic", mode: "hover" };
-      if (target.closest("#winMatchBtn")) return { label: "Climb Rank +1", mode: "hover" };
-      if (target.closest("#loseMatchBtn")) return { label: "Pause Safely", mode: "hover" };
-      if (target.closest(".deck-dot")) return { label: "Switch Slide", mode: "hover" };
 
       const navLink = target.closest(".nav-links a");
-      if (navLink) return { label: `Go: ${navLink.textContent.trim()}`, mode: "hover" };
+      if (navLink) return { label: `Page: ${navLink.textContent.trim()}`, mode: "hover" };
 
       const chapterDot = target.closest(".chapter-dot");
       if (chapterDot) {
@@ -806,40 +806,18 @@ document.addEventListener("DOMContentLoaded", () => {
         return { label: span ? `Section: ${span.textContent.trim()}` : "Jump", mode: "hover" };
       }
 
-      const channelBtn = target.closest(".channel-btn");
-      if (channelBtn) {
-        const name = channelBtn.querySelector("strong")?.textContent.trim();
-        return { label: name ? `Open #${name}` : "Open Channel", mode: "hover" };
-      }
-
-      const journeyBtn = target.closest(".journey-step");
-      if (journeyBtn) {
-        const wk = journeyBtn.querySelector("strong")?.textContent.trim();
-        return { label: wk || "View Week", mode: "hover" };
-      }
-
-      if (target.closest(".faq-trigger")) return { label: "Read Answer", mode: "hover" };
-      if (target.closest(".filter-pill")) return { label: "Filter Category", mode: "hover" };
-      if (target.closest(".hub-tab")) return { label: "Open Studio Tool", mode: "hover" };
-      if (target.closest(".quick-reply-chip")) return { label: "Quick Send", mode: "hover" };
-      if (target.closest(".match-option")) return { label: "Choose Option", mode: "hover" };
-
       const btn = target.closest(".btn");
       if (btn) {
         const txt = btn.textContent.replace(/\s+/g, " ").trim();
-        return { label: txt.length <= 22 ? txt : "Open Action", mode: "hover" };
+        return { label: txt.length <= 24 ? txt : (sectionDesc || "Open Action"), mode: "hover" };
       }
 
-      if (target.closest(".portal-card")) return { label: "Apply / Open ↗", mode: "card" };
-      if (target.closest(".init-card")) return { label: "Explore Program →", mode: "card" };
-      if (target.closest(".pillar-card")) return { label: "Core Pillar", mode: "card" };
-      if (target.closest(".benefit-card")) return { label: "Member Privilege", mode: "card" };
-      if (target.closest(".voice-card")) return { label: "Student Story", mode: "card" };
-      if (target.closest(".deck-card")) return { label: "Live Highlights", mode: "card" };
-      if (target.closest(".immersion-calc")) return { label: "Estimate Trip", mode: "card" };
-      if (target.closest(".imm-chip")) return { label: "Program Spec", mode: "card" };
-      if (target.closest(".footer-links a")) return { label: "Navigate →", mode: "hover" };
-      if (target.closest("a")) return { label: "Open Link ↗", mode: "hover" };
+      if (target.closest("a")) return { label: sectionDesc || "Open Link ↗", mode: "hover" };
+      if (target.closest("button")) return { label: sectionDesc || "Select", mode: "hover" };
+      if (target.closest(".spotlight-card, .sub-card")) return { label: sectionDesc, mode: "card" };
+
+      if (sectionDesc) return { label: sectionDesc, mode: "" };
+      if (target.closest("footer")) return { label: "Navigation & Partnerships", mode: "" };
 
       return { label: "", mode: "" };
     };
@@ -861,8 +839,6 @@ document.addEventListener("DOMContentLoaded", () => {
       mouse.y = e.clientY;
       if (!cursorVisible) {
         cursorVisible = true;
-        ring.x = mouse.x;
-        ring.y = mouse.y;
         labelPos.x = mouse.x;
         labelPos.y = mouse.y;
         customCursor.classList.add("is-visible");
@@ -879,16 +855,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     const renderCursor = () => {
-      ring.x += (mouse.x - ring.x) * 0.18;
-      ring.y += (mouse.y - ring.y) * 0.18;
-      labelPos.x += (mouse.x - labelPos.x) * 0.14;
-      labelPos.y += (mouse.y - labelPos.y) * 0.14;
+      labelPos.x += (mouse.x - labelPos.x) * 0.16;
+      labelPos.y += (mouse.y - labelPos.y) * 0.16;
 
       cursorCore.style.translate = `${mouse.x}px ${mouse.y}px`;
-      cursorRing.style.translate = `${ring.x.toFixed(2)}px ${ring.y.toFixed(2)}px`;
 
-      const offsetX = mouse.x > window.innerWidth - 190 ? -138 : 18;
-      const offsetY = mouse.y > window.innerHeight - 70 ? -36 : 18;
+      const labelW = cursorLabel.offsetWidth || 160;
+      const offsetX = mouse.x + labelW + 26 > window.innerWidth ? -(labelW + 14) : 20;
+      const offsetY = mouse.y > window.innerHeight - 64 ? -38 : 20;
       cursorLabel.style.translate = `${(labelPos.x + offsetX).toFixed(2)}px ${(labelPos.y + offsetY).toFixed(2)}px`;
 
       requestAnimationFrame(renderCursor);

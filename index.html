@@ -27,10 +27,9 @@
 <body>
   <!-- Custom Context-Aware Animated Cursor -->
   <div class="custom-cursor" id="customCursor" aria-hidden="true">
-    <div class="cursor-ring" id="cursorRing"></div>
     <div class="cursor-core" id="cursorCore">
-      <svg viewBox="0 0 24 24" fill="none">
-        <path d="M5 3L19 12L12.5 13.8L9.5 20L5 3Z" fill="currentColor" />
+      <svg viewBox="0 0 28 28" fill="none">
+        <path d="M4.5 3.5L23 13.2L14.2 15.4L10.6 24L4.5 3.5Z" fill="currentColor" stroke="var(--bg)" stroke-width="1.6" stroke-linejoin="round" />
       </svg>
     </div>
     <div class="cursor-label" id="cursorLabel"></div>
@@ -127,7 +126,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="index.html" class="active">Home</a>
+        <a href="index.html" class="active" aria-current="page">Home</a>
         <a href="about.html">About</a>
         <a href="initiatives.html">Initiatives</a>
         <a href="immersion.html">Immersion</a>
@@ -137,8 +136,18 @@
 
       <div class="nav-actions">
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Switch Light / Dark Mode">
-          <span class="theme-icon-sun" aria-hidden="true">☀️</span>
-          <span class="theme-icon-moon" aria-hidden="true">🌙</span>
+          <span class="theme-icon-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none" />
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+            </svg>
+          </span>
+          <span class="theme-icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11Z" fill="currentColor" />
+              <path d="M17.5 4.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6.6-1.4Z" fill="currentColor" opacity="0.85" />
+            </svg>
+          </span>
         </button>
         <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm nav-cta">
           Join WhatsApp
@@ -153,7 +162,7 @@
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <nav class="mobile-drawer-links" aria-label="Mobile Navigation">
-      <a href="index.html" class="drawer-link">Home</a>
+      <a href="index.html" class="drawer-link active" aria-current="page">Home</a>
       <a href="about.html" class="drawer-link">About InteractUp</a>
       <a href="initiatives.html" class="drawer-link">Initiatives &amp; Programs</a>
       <a href="immersion.html" class="drawer-link">University Immersion</a>
@@ -167,7 +176,7 @@
 
   <main id="top">
     <!-- HERO SECTION -->
-    <section class="hero section">
+    <section class="hero section" data-section-desc="Hero: India’s free student leadership & speaking hub">
       <div class="container hero-grid">
         <div class="hero-content">
           <div class="pill-badge hero-anim" style="--delay: 40ms">
@@ -289,7 +298,7 @@
     </div>
 
     <!-- CORE PILLARS -->
-    <section class="section" id="pillars">
+    <section class="section" id="pillars" data-section-desc="Core Pillars: Peer network, speaking & wellness">
       <div class="container">
         <div class="section-head reveal reveal-up">
           <span class="eyebrow">Our Growth Promise</span>
@@ -332,7 +341,7 @@
     </section>
 
     <!-- INTERACTIVE EXPERIENCE HUB -->
-    <section class="section hub-section" id="experience-hub">
+    <section class="section hub-section" id="experience-hub" data-section-desc="Interactive Hub: 30s mic booth, matchmaker & streaks">
       <div class="container">
         <div class="section-head reveal reveal-up">
           <span class="eyebrow">Interactive Studio</span>
@@ -455,7 +464,7 @@
     </section>
 
     <!-- LIVE COMMUNITY CHAT LOUNGE -->
-    <section class="section lounge-section" id="conversations">
+    <section class="section lounge-section" id="conversations" data-section-desc="Chat Lounge: Preview active community circles">
       <div class="container">
         <div class="section-head reveal reveal-up">
           <span class="eyebrow">Real-Time Community Pulse</span>
@@ -546,7 +555,7 @@
     </section>
 
     <!-- INITIATIVES & LIVE GALLERY -->
-    <section class="section" id="initiatives">
+    <section class="section" id="initiatives" data-section-desc="Initiatives: Filter speaking, wellness & startup clubs">
       <div class="container">
         <div class="section-head reveal reveal-up">
           <span class="eyebrow">Ecosystem &amp; Archive</span>
@@ -647,7 +656,7 @@
     </section>
 
     <!-- 4-WEEK TRANSFORMATION JOURNEY & EXECUTIVE BENEFITS -->
-    <section class="section journey-section" id="journey">
+    <section class="section journey-section" id="journey" data-section-desc="4-Week Journey: From shy newcomer to verified leader">
       <div class="container">
         <div class="section-head reveal reveal-up">
           <span class="eyebrow">End-to-End Growth Path</span>
@@ -734,7 +743,7 @@
     </section>
 
     <!-- UNIVERSITY IMMERSION (NEW DELHI EDITION) -->
-    <section class="section immersion-section" id="immersion">
+    <section class="section immersion-section" id="immersion" data-section-desc="Delhi Immersion: 2–7 day college cohort estimator">
       <div class="container immersion-grid">
         <div class="immersion-copy reveal reveal-left">
           <span class="eyebrow">Academic Immersion • New Delhi</span>
@@ -788,7 +797,7 @@
     </section>
 
     <!-- CENTRALIZED APPLICATION PORTAL -->
-    <section class="section" id="portal">
+    <section class="section" id="portal" data-section-desc="Application Portal: All 100% free student forms">
       <div class="container">
         <div class="section-head reveal reveal-up">
           <span class="eyebrow">Direct Access</span>
@@ -855,7 +864,7 @@
     </section>
 
     <!-- STUDENT VOICES & FAQ -->
-    <section class="section faq-section" id="faq">
+    <section class="section faq-section" id="faq" data-section-desc="Voices & FAQ: Student stories & quick answers">
       <div class="container faq-layout">
         <div class="voices-col reveal reveal-left">
           <span class="eyebrow">Community Proof</span>

@@ -22,9 +22,10 @@
 </head>
 <body>
   <div class="custom-cursor" id="customCursor" aria-hidden="true">
-    <div class="cursor-ring" id="cursorRing"></div>
     <div class="cursor-core" id="cursorCore">
-      <svg viewBox="0 0 24 24" fill="none"><path d="M5 3L19 12L12.5 13.8L9.5 20L5 3Z" fill="currentColor" /></svg>
+      <svg viewBox="0 0 28 28" fill="none">
+        <path d="M4.5 3.5L23 13.2L14.2 15.4L10.6 24L4.5 3.5Z" fill="currentColor" stroke="var(--bg)" stroke-width="1.6" stroke-linejoin="round" />
+      </svg>
     </div>
     <div class="cursor-label" id="cursorLabel"></div>
   </div>
@@ -50,7 +51,7 @@
 
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="index.html">Home</a>
-        <a href="about.html" class="active">About</a>
+        <a href="about.html" class="active" aria-current="page">About</a>
         <a href="initiatives.html">Initiatives</a>
         <a href="immersion.html">Immersion</a>
         <a href="events.html">Events</a>
@@ -59,8 +60,18 @@
 
       <div class="nav-actions">
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Switch Light / Dark Mode">
-          <span class="theme-icon-sun" aria-hidden="true">☀️</span>
-          <span class="theme-icon-moon" aria-hidden="true">🌙</span>
+          <span class="theme-icon-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none" />
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+            </svg>
+          </span>
+          <span class="theme-icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11Z" fill="currentColor" />
+              <path d="M17.5 4.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6.6-1.4Z" fill="currentColor" opacity="0.85" />
+            </svg>
+          </span>
         </button>
         <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm nav-cta">Join WhatsApp</a>
         <button class="hamburger" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -71,7 +82,7 @@
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <nav class="mobile-drawer-links" aria-label="Mobile Navigation">
       <a href="index.html" class="drawer-link">Home</a>
-      <a href="about.html" class="drawer-link">About InteractUp</a>
+      <a href="about.html" class="drawer-link active" aria-current="page">About InteractUp</a>
       <a href="initiatives.html" class="drawer-link">Initiatives &amp; Programs</a>
       <a href="immersion.html" class="drawer-link">University Immersion</a>
       <a href="events.html" class="drawer-link">Events &amp; Gallery</a>
@@ -81,7 +92,7 @@
   </div>
 
   <main id="top">
-    <section class="subpage-hero">
+    <section class="subpage-hero" data-section-desc="About Hero: Our student-led national NGO movement">
       <div class="container">
         <nav class="breadcrumb hero-anim" style="--delay: 40ms" aria-label="Breadcrumb">
           <a href="index.html">Home</a><span>/</span><span>About InteractUp</span>
@@ -106,7 +117,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-section-desc="Philosophy: Mission, vision & zero-ego values">
       <div class="container">
         <div class="section-head reveal reveal-up">
           <span class="eyebrow">Why We Exist</span>
@@ -140,7 +151,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-section-desc="Leadership: Coaches & National Core Committee">
       <div class="container">
         <div class="section-head reveal reveal-up">
           <span class="eyebrow">Leadership &amp; Mentorship</span>
@@ -173,7 +184,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-section-desc="Next Step: Explore initiatives or partner with us">
       <div class="container">
         <div class="sub-card spotlight-card reveal reveal-scale" style="text-align:center; padding: clamp(2rem, 5vw, 3.5rem);">
           <span class="eyebrow">Ready to Start?</span>

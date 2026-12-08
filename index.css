@@ -899,9 +899,9 @@ body.is-entered .navbar {
   content: "";
   position: absolute;
   left: 50%;
-  bottom: 4px;
+  bottom: 3px;
   width: 0;
-  height: 2px;
+  height: 2.5px;
   transform: translateX(-50%);
   border-radius: 999px;
   background: var(--grad-brand);
@@ -912,28 +912,92 @@ body.is-entered .navbar {
   background: var(--bg-elevated);
 }
 .nav-links a.active {
-  color: var(--text);
-  background: var(--bg-elevated);
+  color: var(--coral);
+  font-weight: 700;
+  background: color-mix(in srgb, var(--amber) 18%, transparent);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
 }
-.nav-links a:hover::after,
-.nav-links a.active::after { width: 52%; }
+.nav-links a:hover::after { width: 52%; }
+.nav-links a.active::after { width: 72%; }
+
+.drawer-link.active {
+  color: var(--coral);
+  font-weight: 700;
+  border-bottom: 2px solid var(--coral);
+}
 
 .nav-actions { display: flex; align-items: center; gap: 0.65rem; flex-shrink: 0; white-space: nowrap; }
 .nav-cta { font-weight: 700; letter-spacing: -0.01em; }
 
 .icon-btn {
-  width: 40px; height: 40px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
+  position: relative;
+  width: 42px; height: 42px;
+  border-radius: 13px;
+  border: 1px solid var(--border-strong);
   background: var(--surface);
-  color: var(--text);
+  color: var(--coral);
   cursor: pointer;
   display: grid;
   place-items: center;
-  font-size: 1rem;
-  transition: transform 0.25s var(--ease), border-color 0.2s ease, background 0.2s ease;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(74, 42, 24, 0.08);
+  transition: transform 0.35s var(--ease-spring), border-color 0.25s ease, background 0.25s ease, box-shadow 0.3s ease;
 }
-.icon-btn:hover { transform: translateY(-2px) rotate(10deg); border-color: var(--border-strong); }
+.icon-btn::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  background: radial-gradient(circle, color-mix(in srgb, var(--amber) 34%, transparent), transparent 70%);
+  opacity: 0;
+  transform: scale(0.75);
+  transition: opacity 0.3s ease, transform 0.35s var(--ease);
+  pointer-events: none;
+}
+.icon-btn:hover {
+  transform: translateY(-2px) scale(1.06);
+  border-color: var(--coral);
+  box-shadow: 0 10px 24px var(--btn-primary-shadow);
+}
+.icon-btn:hover::before {
+  opacity: 1;
+  transform: scale(1.1);
+}
+.icon-btn:active {
+  transform: scale(0.92);
+}
+
+.theme-icon-sun,
+.theme-icon-moon {
+  position: relative;
+  z-index: 1;
+  width: 21px;
+  height: 21px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.55s var(--ease-spring), opacity 0.3s ease;
+}
+.theme-icon-sun svg,
+.theme-icon-moon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.icon-btn:hover .theme-icon-sun {
+  transform: rotate(45deg) scale(1.12);
+}
+.icon-btn:hover .theme-icon-moon {
+  transform: rotate(-16deg) scale(1.12);
+}
+.icon-btn.is-switching .theme-icon-sun,
+.icon-btn.is-switching .theme-icon-moon {
+  animation: themeIconPop 0.55s var(--ease-spring);
+}
+@keyframes themeIconPop {
+  0% { transform: scale(0.55) rotate(-90deg); opacity: 0.25; }
+  65% { transform: scale(1.16) rotate(12deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
 
 [data-theme="dark"] .theme-icon-moon { display: none; }
 [data-theme="light"] .theme-icon-sun { display: none; }
@@ -2593,40 +2657,18 @@ input[type="range"] {
   opacity: 1;
 }
 
-.cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 38px;
-  height: 38px;
-  margin-left: -19px;
-  margin-top: -19px;
-  border-radius: 50%;
-  border: 1.5px solid var(--amber);
-  background: color-mix(in srgb, var(--amber) 8%, transparent);
-  box-shadow: 0 0 18px color-mix(in srgb, var(--amber) 24%, transparent);
-  transition:
-    width 0.28s var(--ease-spring),
-    height 0.28s var(--ease-spring),
-    margin 0.28s var(--ease-spring),
-    border-color 0.22s ease,
-    background 0.22s ease,
-    transform 0.2s var(--ease);
-  will-change: transform, width, height;
-}
-
 .cursor-core {
   position: fixed;
   top: 0;
   left: 0;
-  width: 18px;
-  height: 18px;
-  margin-left: -3px;
-  margin-top: -2px;
+  width: 26px;
+  height: 26px;
+  margin-left: -4px;
+  margin-top: -3px;
   color: var(--coral);
-  filter: drop-shadow(0 2px 6px rgba(46, 26, 15, 0.28));
-  transition: color 0.2s ease, transform 0.16s var(--ease);
-  will-change: transform;
+  filter: drop-shadow(0 4px 10px rgba(46, 26, 15, 0.34));
+  transition: color 0.22s ease, transform 0.2s var(--ease-spring), filter 0.22s ease;
+  will-change: transform, translate;
 }
 
 .cursor-core svg {
@@ -2639,15 +2681,18 @@ input[type="range"] {
   position: fixed;
   top: 0;
   left: 0;
-  padding: 0.32rem 0.72rem;
+  max-width: 260px;
+  padding: 0.36rem 0.82rem;
   border-radius: 999px;
   background: var(--grad-brand);
   color: var(--on-brand);
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   box-shadow: 0 10px 26px var(--btn-primary-shadow);
   opacity: 0;
   transform: scale(0.84);
@@ -2660,34 +2705,18 @@ input[type="range"] {
   transform: scale(1);
 }
 
-.custom-cursor.is-hovering .cursor-ring {
-  width: 52px;
-  height: 52px;
-  margin-left: -26px;
-  margin-top: -26px;
-  border-color: var(--coral);
-  background: color-mix(in srgb, var(--coral) 14%, transparent);
+.custom-cursor.is-hovering .cursor-core {
+  color: var(--amber);
+  transform: scale(1.16) rotate(-4deg);
+  filter: drop-shadow(0 6px 14px var(--btn-primary-shadow-hover));
 }
 
-.custom-cursor.is-card-hover .cursor-ring {
-  width: 58px;
-  height: 58px;
-  margin-left: -29px;
-  margin-top: -29px;
-  border-style: dashed;
-  animation: cursorSpin 6s linear infinite;
-}
-
-.custom-cursor.is-clicking .cursor-ring {
-  transform: scale(0.76);
+.custom-cursor.is-card-hover .cursor-core {
+  transform: scale(1.22) rotate(-6deg);
 }
 
 .custom-cursor.is-clicking .cursor-core {
-  transform: scale(0.85) rotate(-8deg);
-}
-
-@keyframes cursorSpin {
-  to { transform: rotate(360deg); }
+  transform: scale(0.84) rotate(-12deg);
 }
 
 @media (hover: hover) and (pointer: fine) {
