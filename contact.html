@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Application Portal — InteractUp</title>
+  <meta name="description" content="Apply to InteractUp cohorts, join the Official WhatsApp Hub, volunteer for the National Core Committee, or request a University Immersion proposal." />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600;1,700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("interactup_theme_v2");
+        document.documentElement.setAttribute("data-theme", saved === "dark" ? "dark" : "light");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="index.css" />
+  <script src="index.js" defer></script>
+</head>
+<body>
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <div class="cursor-ring" id="cursorRing"></div>
+    <div class="cursor-core" id="cursorCore">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M5 3L19 12L12.5 13.8L9.5 20L5 3Z" fill="currentColor" /></svg>
+    </div>
+    <div class="cursor-label" id="cursorLabel"></div>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <canvas class="bg-canvas" id="bgCanvas"></canvas>
+    <div class="bg-grid"></div>
+    <div class="bg-shimmer"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="InteractUp Home">
+        <span class="brand-mark brand-logo-badge"><img src="logo.png" alt="InteractUP Logo" class="brand-logo-img" /></span>
+        <span class="brand-text"><strong>INTERACTUP</strong><small>Accelerating Potential</small></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="initiatives.html">Initiatives</a>
+        <a href="immersion.html">Immersion</a>
+        <a href="events.html">Events</a>
+        <a href="contact.html" class="active">Contact &amp; Apply</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Switch Light / Dark Mode">
+          <span class="theme-icon-sun" aria-hidden="true">☀️</span>
+          <span class="theme-icon-moon" aria-hidden="true">🌙</span>
+        </button>
+        <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm nav-cta">Join WhatsApp</a>
+        <button class="hamburger" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer-links" aria-label="Mobile Navigation">
+      <a href="index.html" class="drawer-link">Home</a>
+      <a href="about.html" class="drawer-link">About InteractUp</a>
+      <a href="initiatives.html" class="drawer-link">Initiatives &amp; Programs</a>
+      <a href="immersion.html" class="drawer-link">University Immersion</a>
+      <a href="events.html" class="drawer-link">Events &amp; Gallery</a>
+      <a href="contact.html" class="drawer-link">Contact &amp; Apply</a>
+      <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" class="btn btn-primary drawer-cta">Join Official WhatsApp</a>
+    </nav>
+  </div>
+
+  <main id="top">
+    <section class="subpage-hero">
+      <div class="container">
+        <nav class="breadcrumb hero-anim" style="--delay: 40ms" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span>/</span><span>Contact &amp; Apply</span>
+        </nav>
+        <div class="pill-badge hero-anim" style="--delay: 80ms">
+          <span class="pulse-dot"></span><span>Direct Student Onboarding &amp; Institutional Partnerships</span>
+        </div>
+        <h1 class="subpage-hero-title hero-anim" style="--delay: 140ms">
+          Connect, Partner &amp; <span class="serif-italic gradient-text">Apply</span> in One Place
+        </h1>
+        <p class="subpage-hero-sub hero-anim" style="--delay: 220ms">
+          Send an institutional partnership inquiry, apply for core committee or internship tracks, or jump straight into any of our 100% free student circles below.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 1rem;">
+      <div class="container contact-grid">
+        <div class="sub-card spotlight-card reveal reveal-left">
+          <span class="eyebrow">Direct Inquiry</span>
+          <h2>Send Us a <span class="serif-italic gradient-text">Message</span></h2>
+          <p>For university immersion proposals, campus chapter launches, sponsorships, or student onboarding help.</p>
+
+          <form class="contact-form" id="contactInquiryForm">
+            <div class="form-field">
+              <label for="inqName">Full Name</label>
+              <input type="text" id="inqName" required placeholder="e.g. Ananya Verma" />
+            </div>
+            <div class="form-field">
+              <label for="inqRole">I am a...</label>
+              <select id="inqRole">
+                <option value="Student / Aspiring Speaker">Student / Aspiring Speaker</option>
+                <option value="College Dean / IQAC / Placement Cell">College Dean / IQAC / Placement Cell</option>
+                <option value="Corporate Partner / Sponsor">Corporate Partner / Sponsor</option>
+                <option value="Core Committee / Internship Applicant">Core Committee / Internship Applicant</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="inqOrg">College / Organization</label>
+              <input type="text" id="inqOrg" placeholder="e.g. Delhi University" />
+            </div>
+            <div class="form-field">
+              <label for="inqMsg">Message</label>
+              <textarea id="inqMsg" rows="4" required placeholder="Tell us how we can help or collaborate..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send via Official WhatsApp →</button>
+            <div class="form-feedback" id="contactFeedback" hidden></div>
+          </form>
+        </div>
+
+        <div class="sub-card spotlight-card reveal reveal-right">
+          <span class="eyebrow">Instant Channels</span>
+          <h2>Community &amp; <span class="serif-italic gradient-text">Admin</span> Desk</h2>
+          <p>Prefer immediate responses? Reach our student coordinators or partnership desk directly.</p>
+
+          <div class="meta-chips" style="margin-bottom: 1.5rem;">
+            <span class="meta-chip">Response within 24h</span>
+            <span class="meta-chip">New Delhi HQ</span>
+            <span class="meta-chip">45+ Campus Chapters</span>
+          </div>
+
+          <div style="display:grid; gap: 1rem;">
+            <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
+              Join Official WhatsApp Community ↗
+            </a>
+            <a href="https://wa.me/918383848516" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-block">
+              Message Partnerships &amp; Admin Team ↗
+            </a>
+            <a href="immersion.html" class="btn btn-glass btn-block">
+              Estimate University Immersion Budget →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="portal">
+      <div class="container">
+        <div class="section-head reveal reveal-up">
+          <span class="eyebrow">Centralized Application Portal</span>
+          <h2>All Open <span class="serif-italic gradient-text">Registration</span> Forms</h2>
+          <p>Every active cohort, circle, and leadership track in one place.</p>
+        </div>
+
+        <div class="portal-grid">
+          <a class="portal-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 0" href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer">
+            <div class="portal-top"><h4>InteractUp WhatsApp Official</h4><span class="tag-pill free">Free</span></div>
+            <p>Main entry point to communicate, interact, and join weekend debates.</p>
+            <span class="portal-cta">Open Group ↗</span>
+          </a>
+
+          <a class="portal-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 1" href="https://forms.gle/EJ5njy2RpcLyCZdo7" target="_blank" rel="noopener noreferrer">
+            <div class="portal-top"><h4>Connect Circle Registration</h4><span class="tag-pill free">Free</span></div>
+            <p>Join curated emotional wellness circles of 10–12 supportive peers.</p>
+            <span class="portal-cta">Apply Form ↗</span>
+          </a>
+
+          <a class="portal-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 2" href="https://forms.gle/SZy3e6jAoV2F4b1NA" target="_blank" rel="noopener noreferrer">
+            <div class="portal-top"><h4>Certified Fluency Coaching</h4><span class="tag-pill free">Free</span></div>
+            <p>Secure your seat in Mrs. Shweta Shukla’s weekly 4-person coaching.</p>
+            <span class="portal-cta">Apply Form ↗</span>
+          </a>
+
+          <a class="portal-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 3" href="https://lnkd.in/dD9iUi76" target="_blank" rel="noopener noreferrer">
+            <div class="portal-top"><h4>LinkedIn Personal Branding</h4><span class="tag-pill pro">Cohort</span></div>
+            <p>Accelerate your LinkedIn reach, authority, and selfless networking.</p>
+            <span class="portal-cta">Explore Cohort ↗</span>
+          </a>
+
+          <a class="portal-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 4" href="https://forms.gle/HPDf9FKAobU9k91t7" target="_blank" rel="noopener noreferrer">
+            <div class="portal-top"><h4>Mind Nutrients Peer Network</h4><span class="tag-pill invite">Invite</span></div>
+            <p>Apply to the invite-only weekly hard-skills micro-sharing network.</p>
+            <span class="portal-cta">Apply Form ↗</span>
+          </a>
+
+          <a class="portal-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 5" href="https://forms.gle/HYiU5XBBmQqhFTzx6" target="_blank" rel="noopener noreferrer">
+            <div class="portal-top"><h4>Blueprint Syndicate Partners</h4><span class="tag-pill free">Builders</span></div>
+            <p>Apply to co-create business ideas and co-lead startup projects.</p>
+            <span class="portal-cta">Apply Form ↗</span>
+          </a>
+
+          <a class="portal-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 6" href="https://forms.gle/PW6s6u4vn4RMKpxs8" target="_blank" rel="noopener noreferrer">
+            <div class="portal-top"><h4>Weirdo Theatre Collective</h4><span class="tag-pill free">Arts</span></div>
+            <p>Volunteer for writing, script-reading, and live acting meetups.</p>
+            <span class="portal-cta">Apply Form ↗</span>
+          </a>
+
+          <a class="portal-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 7" href="https://forms.gle/VrsZXdP883nYTSEh6" target="_blank" rel="noopener noreferrer">
+            <div class="portal-top"><h4>Professionals Group (MBA)</h4><span class="tag-pill free">Chapter</span></div>
+            <p>Submit details to join local MBA and CA city networking meetups.</p>
+            <span class="portal-cta">Apply Form ↗</span>
+          </a>
+
+          <a class="portal-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 8" href="https://forms.gle/LbWEk6DzjZNLBHP2A" target="_blank" rel="noopener noreferrer">
+            <div class="portal-top"><h4>Professionals Group (Non-MBA)</h4><span class="tag-pill free">Chapter</span></div>
+            <p>Submit details to unlock local corporate chapters and referrals.</p>
+            <span class="portal-cta">Apply Form ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer reveal reveal-up">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand magnetic" data-strength="0.22">
+          <span class="brand-mark brand-logo-badge"><img src="logo.png" alt="InteractUP Logo" class="brand-logo-img" /></span>
+          <span class="brand-text"><strong>INTERACTUP</strong><small>Accelerating Potential</small></span>
+        </a>
+        <p>A national student-led community of builders, speakers, and creative minds upskilling, connecting, and growing beyond limits.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="initiatives.html">Initiatives</a></li>
+          <li><a href="events.html">Events &amp; Gallery</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Programs</h4>
+        <ul class="footer-links">
+          <li><a href="immersion.html">Delhi Immersion</a></li>
+          <li><a href="contact.html">Application Portal</a></li>
+          <li><a href="index.html#experience-hub">30s Speaker Booth</a></li>
+          <li><a href="index.html#faq">Voices &amp; FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Partnerships &amp; Admin</h4>
+        <p class="footer-note">Have college partnership or sponsorship queries? Reach our team directly:</p>
+        <a href="https://wa.me/918383848516" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm footer-cta magnetic" data-strength="0.28">Chat on WhatsApp ↗</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 InteractUp Community. All rights reserved.</span>
+      <span>Built for students, speakers &amp; builders across India.</span>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTopBtn" type="button" aria-label="Scroll back to top" title="Back to top">↑</button>
+</body>
+</html>

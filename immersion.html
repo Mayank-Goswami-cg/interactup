@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>University Immersion Programme (New Delhi) — InteractUp</title>
+  <meta name="description" content="Customizable 2–7 day University Immersion Programmes in New Delhi for Management, Engineering, Law, and Liberal Arts cohorts." />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600;1,700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("interactup_theme_v2");
+        document.documentElement.setAttribute("data-theme", saved === "dark" ? "dark" : "light");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="index.css" />
+  <script src="index.js" defer></script>
+</head>
+<body>
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <div class="cursor-ring" id="cursorRing"></div>
+    <div class="cursor-core" id="cursorCore">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M5 3L19 12L12.5 13.8L9.5 20L5 3Z" fill="currentColor" /></svg>
+    </div>
+    <div class="cursor-label" id="cursorLabel"></div>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <canvas class="bg-canvas" id="bgCanvas"></canvas>
+    <div class="bg-grid"></div>
+    <div class="bg-shimmer"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="InteractUp Home">
+        <span class="brand-mark brand-logo-badge"><img src="logo.png" alt="InteractUP Logo" class="brand-logo-img" /></span>
+        <span class="brand-text"><strong>INTERACTUP</strong><small>Accelerating Potential</small></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="initiatives.html">Initiatives</a>
+        <a href="immersion.html" class="active">Immersion</a>
+        <a href="events.html">Events</a>
+        <a href="contact.html">Contact &amp; Apply</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Switch Light / Dark Mode">
+          <span class="theme-icon-sun" aria-hidden="true">☀️</span>
+          <span class="theme-icon-moon" aria-hidden="true">🌙</span>
+        </button>
+        <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm nav-cta">Join WhatsApp</a>
+        <button class="hamburger" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer-links" aria-label="Mobile Navigation">
+      <a href="index.html" class="drawer-link">Home</a>
+      <a href="about.html" class="drawer-link">About InteractUp</a>
+      <a href="initiatives.html" class="drawer-link">Initiatives &amp; Programs</a>
+      <a href="immersion.html" class="drawer-link">University Immersion</a>
+      <a href="events.html" class="drawer-link">Events &amp; Gallery</a>
+      <a href="contact.html" class="drawer-link">Contact &amp; Apply</a>
+      <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" class="btn btn-primary drawer-cta">Join Official WhatsApp</a>
+    </nav>
+  </div>
+
+  <main id="top">
+    <section class="subpage-hero">
+      <div class="container">
+        <nav class="breadcrumb hero-anim" style="--delay: 40ms" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span>/</span><span>University Immersion</span>
+        </nav>
+        <div class="pill-badge hero-anim" style="--delay: 80ms">
+          <span class="pulse-dot"></span><span>New Delhi Edition • For Deans, IQAC &amp; Placement Cells</span>
+        </div>
+        <h1 class="subpage-hero-title hero-anim" style="--delay: 140ms">
+          Where Academic Theory Meets <span class="serif-italic gradient-text">Real-World Execution</span>
+        </h1>
+        <p class="subpage-hero-sub hero-anim" style="--delay: 220ms">
+          Customizable 2–7 day experiential learning immersions in New Delhi tailored for Management, Engineering, Law, and Liberal Arts cohorts of 20+ students.
+        </p>
+        <div class="immersion-highlights hero-anim" style="--delay: 300ms; max-width: 680px;">
+          <div class="imm-chip"><strong>2–7 Days</strong><span>Flexible Duration</span></div>
+          <div class="imm-chip"><strong>20+ Students</strong><span>Minimum Cohort</span></div>
+          <div class="imm-chip"><strong>₹3,000</strong><span>Per Student / Day</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal reveal-up">
+          <span class="eyebrow">Pedagogical Architecture</span>
+          <h2>Four-Stage <span class="serif-italic gradient-text">Experiential</span> Engine</h2>
+          <p>Every immersion sprint combines ambiguity, live market pressure, and structured behavioural observation.</p>
+        </div>
+
+        <div class="four-col-grid">
+          <article class="sub-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 0">
+            <span class="benefit-num">01</span>
+            <h3>Applied Simulation</h3>
+            <p>Students navigate ambiguous briefs, tight resource constraints, and live Delhi NCR market sprints without textbook crutches.</p>
+          </article>
+          <article class="sub-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 1">
+            <span class="benefit-num">02</span>
+            <h3>Facilitated Debrief</h3>
+            <p>External trainers dissect every decision, team friction point, negotiation tactic, and cognitive bias immediately after each sprint.</p>
+          </article>
+          <article class="sub-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 2">
+            <span class="benefit-num">03</span>
+            <h3>360° Observation</h3>
+            <p>Continuous tracking of composure under pressure, executive leadership emergence, and analytical clarity across tasks.</p>
+          </article>
+          <article class="sub-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 3">
+            <span class="benefit-num">04</span>
+            <h3>Faculty Insights</h3>
+            <p>Partner universities receive qualitative cohort observation summaries highlighting standout strengths and placement readiness gaps.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal reveal-up">
+          <span class="eyebrow">Performance Arenas &amp; Credits</span>
+          <h2>High-Accountability <span class="serif-italic gradient-text">Arenas</span></h2>
+          <p>Powered by <strong>InteractUp Credits</strong>—a fictional currency system driving strategic resource allocation and accountability across every challenge.</p>
+        </div>
+
+        <div class="three-col-grid">
+          <article class="sub-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 0">
+            <span class="slide-tag tag-coral">Marketing Sprint</span>
+            <h3>AdMack Arena</h3>
+            <p>Teams conceptualize, script, and pitch high-impact advertising campaigns against real-world brand constraints and live audience feedback.</p>
+          </article>
+          <article class="sub-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 1">
+            <span class="slide-tag tag-amber">Strategy &amp; Venture</span>
+            <h3>Business Pitch Lab</h3>
+            <p>Cross-disciplinary squads allocate InteractUp Credits to build, stress-test, and defend viable business models in front of sharp panels.</p>
+          </article>
+          <article class="sub-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 2">
+            <span class="slide-tag tag-mint">Executive Stage</span>
+            <h3>Spotlight Arena</h3>
+            <p>High-pressure public speaking, Mock Press cross-examination, and team execution drills designed to forge unshakeable stage presence.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section immersion-section" id="immersion-calculator">
+      <div class="container immersion-grid">
+        <div class="immersion-copy reveal reveal-left">
+          <span class="eyebrow">Institutional Proposal</span>
+          <h2>Designed for <span class="serif-italic gradient-text">Every Discipline</span></h2>
+          <p>We co-design itineraries with Deans, IQAC cells, and Placement Committees across India.</p>
+          <ul class="immersion-list">
+            <li>Management &amp; MBA Cohorts — Market sprints &amp; boardroom simulations</li>
+            <li>Engineering Cohorts — Product pitching, communication &amp; team dynamics</li>
+            <li>Law &amp; Liberal Arts — Negotiation, Mock Press &amp; persuasive advocacy</li>
+          </ul>
+        </div>
+
+        <div class="immersion-calc spotlight-card tilt-card reveal reveal-right">
+          <h3>Estimate Cohort Investment</h3>
+          <p>Customize your department trip duration and student count for an instant budget estimate.</p>
+
+          <div class="slider-group">
+            <div class="slider-label"><label for="daysRange">Program Duration</label><strong id="daysValue">4 Days</strong></div>
+            <input type="range" id="daysRange" min="2" max="7" value="4" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label"><label for="studentsRange">Cohort Size</label><strong id="studentsValue">30 Students</strong></div>
+            <input type="range" id="studentsRange" min="20" max="120" step="5" value="30" />
+          </div>
+
+          <div class="calc-output">
+            <span>Estimated Institutional Investment</span>
+            <strong id="calcTotal">₹3,60,000</strong>
+            <small>Base rate ₹3,000 / student / day • Customizable per department</small>
+          </div>
+
+          <a href="https://wa.me/918383848516?text=Hi%20InteractUp%20Team%2C%20we%20would%20like%20a%20New%20Delhi%20University%20Immersion%20proposal." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
+            Request Official Proposal on WhatsApp →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer reveal reveal-up">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand magnetic" data-strength="0.22">
+          <span class="brand-mark brand-logo-badge"><img src="logo.png" alt="InteractUP Logo" class="brand-logo-img" /></span>
+          <span class="brand-text"><strong>INTERACTUP</strong><small>Accelerating Potential</small></span>
+        </a>
+        <p>A national student-led community of builders, speakers, and creative minds upskilling, connecting, and growing beyond limits.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="initiatives.html">Initiatives</a></li>
+          <li><a href="events.html">Events &amp; Gallery</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Programs</h4>
+        <ul class="footer-links">
+          <li><a href="immersion.html">Delhi Immersion</a></li>
+          <li><a href="contact.html">Application Portal</a></li>
+          <li><a href="index.html#experience-hub">30s Speaker Booth</a></li>
+          <li><a href="index.html#faq">Voices &amp; FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Partnerships &amp; Admin</h4>
+        <p class="footer-note">Have college partnership or sponsorship queries? Reach our team directly:</p>
+        <a href="https://wa.me/918383848516" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm footer-cta magnetic" data-strength="0.28">Chat on WhatsApp ↗</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 InteractUp Community. All rights reserved.</span>
+      <span>Built for students, speakers &amp; builders across India.</span>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTopBtn" type="button" aria-label="Scroll back to top" title="Back to top">↑</button>
+</body>
+</html>

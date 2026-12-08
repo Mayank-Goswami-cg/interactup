@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About InteractUp — National Student Leadership &amp; Public Speaking NGO</title>
+  <meta name="description" content="Learn about InteractUp's mission, zero-ego peer network, National Core Committee, and 45+ premier college chapters across India." />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600;1,700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("interactup_theme_v2");
+        document.documentElement.setAttribute("data-theme", saved === "dark" ? "dark" : "light");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="index.css" />
+  <script src="index.js" defer></script>
+</head>
+<body>
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <div class="cursor-ring" id="cursorRing"></div>
+    <div class="cursor-core" id="cursorCore">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M5 3L19 12L12.5 13.8L9.5 20L5 3Z" fill="currentColor" /></svg>
+    </div>
+    <div class="cursor-label" id="cursorLabel"></div>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <canvas class="bg-canvas" id="bgCanvas"></canvas>
+    <div class="bg-grid"></div>
+    <div class="bg-shimmer"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="InteractUp Home">
+        <span class="brand-mark brand-logo-badge"><img src="logo.png" alt="InteractUP Logo" class="brand-logo-img" /></span>
+        <span class="brand-text"><strong>INTERACTUP</strong><small>Accelerating Potential</small></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="initiatives.html">Initiatives</a>
+        <a href="immersion.html">Immersion</a>
+        <a href="events.html">Events</a>
+        <a href="contact.html">Contact &amp; Apply</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Switch Light / Dark Mode">
+          <span class="theme-icon-sun" aria-hidden="true">☀️</span>
+          <span class="theme-icon-moon" aria-hidden="true">🌙</span>
+        </button>
+        <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm nav-cta">Join WhatsApp</a>
+        <button class="hamburger" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer-links" aria-label="Mobile Navigation">
+      <a href="index.html" class="drawer-link">Home</a>
+      <a href="about.html" class="drawer-link">About InteractUp</a>
+      <a href="initiatives.html" class="drawer-link">Initiatives &amp; Programs</a>
+      <a href="immersion.html" class="drawer-link">University Immersion</a>
+      <a href="events.html" class="drawer-link">Events &amp; Gallery</a>
+      <a href="contact.html" class="drawer-link">Contact &amp; Apply</a>
+      <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" class="btn btn-primary drawer-cta">Join Official WhatsApp</a>
+    </nav>
+  </div>
+
+  <main id="top">
+    <section class="subpage-hero">
+      <div class="container">
+        <nav class="breadcrumb hero-anim" style="--delay: 40ms" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span>/</span><span>About InteractUp</span>
+        </nav>
+        <div class="pill-badge hero-anim" style="--delay: 80ms">
+          <span class="pulse-dot"></span><span>Professionally Driven National NGO • Student-Led Movement</span>
+        </div>
+        <h1 class="subpage-hero-title hero-anim" style="--delay: 140ms">
+          Bridging Academia &amp; Industry with <span class="serif-italic gradient-text">Zero-Ego</span> Leadership
+        </h1>
+        <p class="subpage-hero-sub hero-anim" style="--delay: 220ms">
+          InteractUp is a 100% free student-led leadership, public speaking, and wellness movement empowering 5,000+ youth across 45+ premier Indian colleges to conquer stage fear and build lifelong professional alliances.
+        </p>
+
+        <div class="hero-stats hero-anim" style="--delay: 300ms">
+          <div class="stat-item"><strong class="count-up" data-target="5000" data-suffix="+">0</strong><span>Active Students</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-item"><strong class="count-up" data-target="45" data-suffix="+">0</strong><span>Premier Campuses</span></div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-item"><strong class="count-up" data-target="14" data-suffix="+">0</strong><span>Live Initiatives</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal reveal-up">
+          <span class="eyebrow">Why We Exist</span>
+          <h2>Mission, Vision &amp; <span class="serif-italic gradient-text">Core Philosophy</span></h2>
+          <p>Designed to replace passive classroom theory with high-accountability speaking stages, emotional wellness, and real-world execution.</p>
+        </div>
+
+        <div class="two-col-grid">
+          <article class="sub-card spotlight-card tilt-card reveal reveal-left">
+            <span class="slide-tag tag-coral">Our Mission</span>
+            <h3>Make Confidence Accessible to Every Student</h3>
+            <p>Millions of capable students hold back in interviews, boardrooms, and classrooms because of stage anxiety or lack of an encouraging peer circle. InteractUp removes every paywall so anyone can practice weekly in safe, structured rooms.</p>
+            <div class="meta-chips">
+              <span class="meta-chip">100% Free Student Access</span>
+              <span class="meta-chip">4-Person Coaching Rooms</span>
+              <span class="meta-chip">Pause-Safe Streaks</span>
+            </div>
+          </article>
+
+          <article class="sub-card spotlight-card tilt-card reveal reveal-right">
+            <span class="slide-tag tag-mint">Our Vision</span>
+            <h3>A National Ecosystem of Articulation &amp; Empathy</h3>
+            <p>We envision campuses where academic learning meets real-world execution—where MBA aspirants, engineers, lawyers, designers, and founders collaborate without ego, sharpen critical thinking, and lift each other into leadership roles.</p>
+            <div class="meta-chips">
+              <span class="meta-chip">45+ College Chapters</span>
+              <span class="meta-chip">Zero-Ego Referrals</span>
+              <span class="meta-chip">New Delhi Immersion</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal reveal-up">
+          <span class="eyebrow">Leadership &amp; Mentorship</span>
+          <h2>National Core <span class="serif-italic gradient-text">Committee</span></h2>
+          <p>Guided by experienced mentors and driven by student coordinators across India's top institutions.</p>
+        </div>
+
+        <div class="three-col-grid">
+          <article class="sub-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 0">
+            <div class="committee-avatar">SS</div>
+            <span class="slide-tag tag-coral">Lead Speaking Coach</span>
+            <h3>Mrs. Shweta Shukla</h3>
+            <p>Leads InteractUp's signature 4-person Certified Fluency Coaching batches, helping students overcome deep-rooted hesitation through structured vocal pacing and 30-second drills.</p>
+          </article>
+
+          <article class="sub-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 1">
+            <div class="committee-avatar">NC</div>
+            <span class="slide-tag tag-amber">Student Governance</span>
+            <h3>National Core Committee</h3>
+            <p>Student leaders managing weekend Mock Press arenas, national Signal debate qualifiers, campus chapters, and onboarding new volunteers across 45+ colleges.</p>
+          </article>
+
+          <article class="sub-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 2">
+            <div class="committee-avatar">CC</div>
+            <span class="slide-tag tag-mint">Wellness Facilitators</span>
+            <h3>Connect Circle Hosts</h3>
+            <p>Trained peer moderators who curate 10–12 member emotional wellness mixers built on active listening, psychological safety, and genuine cross-campus friendships.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="sub-card spotlight-card reveal reveal-scale" style="text-align:center; padding: clamp(2rem, 5vw, 3.5rem);">
+          <span class="eyebrow">Ready to Start?</span>
+          <h2>Find Your Place in the <span class="serif-italic gradient-text">Community</span></h2>
+          <p style="max-width:56ch; margin-inline:auto;">Whether you want to conquer stage fear, join a Connect Circle, or volunteer with the National Core Committee, your first step takes 60 seconds.</p>
+          <div class="hero-cta-group" style="justify-content:center; margin-top:1.5rem;">
+            <a href="initiatives.html" class="btn btn-primary btn-lg">Explore Initiatives →</a>
+            <a href="contact.html" class="btn btn-glass btn-lg">Apply or Partner</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer reveal reveal-up">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand magnetic" data-strength="0.22">
+          <span class="brand-mark brand-logo-badge"><img src="logo.png" alt="InteractUP Logo" class="brand-logo-img" /></span>
+          <span class="brand-text"><strong>INTERACTUP</strong><small>Accelerating Potential</small></span>
+        </a>
+        <p>A national student-led community of builders, speakers, and creative minds upskilling, connecting, and growing beyond limits.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="initiatives.html">Initiatives</a></li>
+          <li><a href="events.html">Events &amp; Gallery</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Programs</h4>
+        <ul class="footer-links">
+          <li><a href="immersion.html">Delhi Immersion</a></li>
+          <li><a href="contact.html">Application Portal</a></li>
+          <li><a href="index.html#experience-hub">30s Speaker Booth</a></li>
+          <li><a href="index.html#faq">Voices &amp; FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Partnerships &amp; Admin</h4>
+        <p class="footer-note">Have college partnership or sponsorship queries? Reach our team directly:</p>
+        <a href="https://wa.me/918383848516" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm footer-cta magnetic" data-strength="0.28">Chat on WhatsApp ↗</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 InteractUp Community. All rights reserved.</span>
+      <span>Built for students, speakers &amp; builders across India.</span>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTopBtn" type="button" aria-label="Scroll back to top" title="Back to top">↑</button>
+</body>
+</html>

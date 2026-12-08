@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Events, Competitions &amp; Gallery — InteractUp</title>
+  <meta name="description" content="Explore InteractUp national competitions like Signal, LinkedIn Launchpad, hackathons, live event gallery, and community announcements." />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600;1,700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("interactup_theme_v2");
+        document.documentElement.setAttribute("data-theme", saved === "dark" ? "dark" : "light");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="index.css" />
+  <script src="index.js" defer></script>
+</head>
+<body>
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <div class="cursor-ring" id="cursorRing"></div>
+    <div class="cursor-core" id="cursorCore">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M5 3L19 12L12.5 13.8L9.5 20L5 3Z" fill="currentColor" /></svg>
+    </div>
+    <div class="cursor-label" id="cursorLabel"></div>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <canvas class="bg-canvas" id="bgCanvas"></canvas>
+    <div class="bg-grid"></div>
+    <div class="bg-shimmer"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="InteractUp Home">
+        <span class="brand-mark brand-logo-badge"><img src="logo.png" alt="InteractUP Logo" class="brand-logo-img" /></span>
+        <span class="brand-text"><strong>INTERACTUP</strong><small>Accelerating Potential</small></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="initiatives.html">Initiatives</a>
+        <a href="immersion.html">Immersion</a>
+        <a href="events.html" class="active">Events</a>
+        <a href="contact.html">Contact &amp; Apply</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Switch Light / Dark Mode">
+          <span class="theme-icon-sun" aria-hidden="true">☀️</span>
+          <span class="theme-icon-moon" aria-hidden="true">🌙</span>
+        </button>
+        <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm nav-cta">Join WhatsApp</a>
+        <button class="hamburger" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer-links" aria-label="Mobile Navigation">
+      <a href="index.html" class="drawer-link">Home</a>
+      <a href="about.html" class="drawer-link">About InteractUp</a>
+      <a href="initiatives.html" class="drawer-link">Initiatives &amp; Programs</a>
+      <a href="immersion.html" class="drawer-link">University Immersion</a>
+      <a href="events.html" class="drawer-link">Events &amp; Gallery</a>
+      <a href="contact.html" class="drawer-link">Contact &amp; Apply</a>
+      <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" class="btn btn-primary drawer-cta">Join Official WhatsApp</a>
+    </nav>
+  </div>
+
+  <main id="top">
+    <section class="subpage-hero">
+      <div class="container">
+        <nav class="breadcrumb hero-anim" style="--delay: 40ms" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span>/</span><span>Events &amp; Gallery</span>
+        </nav>
+        <div class="pill-badge hero-anim" style="--delay: 80ms">
+          <span class="pulse-dot"></span><span>120+ Debate Showcases • National Challenges</span>
+        </div>
+        <h1 class="subpage-hero-title hero-anim" style="--delay: 140ms">
+          Competitions, <span class="serif-italic gradient-text">Live Moments</span> &amp; Announcements
+        </h1>
+        <p class="subpage-hero-sub hero-anim" style="--delay: 220ms">
+          Compete in national critical-thinking arenas, build your personal brand in live cohorts, and explore highlights from across our 45+ campus chapters.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 1rem;">
+      <div class="container">
+        <div class="section-head reveal reveal-up">
+          <span class="eyebrow">National Competitions</span>
+          <h2>Flagship <span class="serif-italic gradient-text">Arenas</span></h2>
+          <p>High-pressure stages designed to test spontaneity, structured thinking, and collaborative execution.</p>
+        </div>
+
+        <div class="two-col-grid">
+          <article class="sub-card spotlight-card tilt-card reveal reveal-left">
+            <span class="slide-tag tag-coral">National Debate</span>
+            <h3>Signal — Critical Thinking &amp; Debate</h3>
+            <p>A national-level competition focused on high-pressure live scenarios without prior preparation—rewarding clarity, composure, and rapid synthesis.</p>
+            <div class="meta-chips">
+              <span class="meta-chip">Zero Prior Prep</span>
+              <span class="meta-chip">Pause-Safe Streak Eligible</span>
+            </div>
+          </article>
+
+          <article class="sub-card spotlight-card tilt-card reveal reveal-right">
+            <span class="slide-tag tag-amber">Personal Branding</span>
+            <h3>LinkedIn Launchpad Challenge</h3>
+            <p>A hands-on branding and content-writing challenge helping students craft authentic narratives, grow organic reach, and build industry visibility.</p>
+            <div class="meta-chips">
+              <span class="meta-chip">Peer Feedback Loops</span>
+              <span class="meta-chip">Verified Credentials</span>
+            </div>
+          </article>
+
+          <article class="sub-card spotlight-card tilt-card reveal reveal-left">
+            <span class="slide-tag tag-mint">Hackathons &amp; Innovation</span>
+            <h3>Community Build &amp; Case Hackathons</h3>
+            <p>National coding, UI/UX redesign, and business-casing challenges uniting student builders for prizes, mentorship, and pre-placement interviews.</p>
+            <div class="meta-chips">
+              <span class="meta-chip">Team Collaboration</span>
+              <span class="meta-chip">Live Demo Day</span>
+            </div>
+          </article>
+
+          <article class="sub-card spotlight-card tilt-card reveal reveal-right">
+            <span class="slide-tag tag-violet">Weekly Showcase</span>
+            <h3>Weekend Mock Press &amp; Streak Clash</h3>
+            <p>Weekly impromptu debate clashes and Mock Press cross-examination rounds hosted inside our Official WhatsApp community.</p>
+            <div class="meta-chips">
+              <span class="meta-chip">Every Weekend</span>
+              <span class="meta-chip">100% Free Entry</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal reveal-up">
+          <span class="eyebrow">Event Gallery &amp; Updates</span>
+          <h2>Community <span class="serif-italic gradient-text">Highlights</span></h2>
+          <p>Snapshots from our speaking rooms, wellness mixers, theatre nights, and city meetups.</p>
+        </div>
+
+        <div class="three-col-grid">
+          <article class="sub-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 0">
+            <span class="slide-tag tag-coral">Public Speaking</span>
+            <h3>120+ Debate Showcases Completed</h3>
+            <p>Students from Delhi University, IITs, IIMs, and regional campuses stepping onto the mic for their very first 30-second impromptu speech.</p>
+          </article>
+          <article class="sub-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 1">
+            <span class="slide-tag tag-mint">Wellness &amp; Arts</span>
+            <h3>Weirdo Theatre &amp; Connect Nights</h3>
+            <p>Unscripted improv games, script-reading evenings, and 12-person Connect Circles where strangers leave as lifelong allies.</p>
+          </article>
+          <article class="sub-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 2">
+            <span class="slide-tag tag-amber">Announcements</span>
+            <h3>New Cohort Allocations Weekly</h3>
+            <p>Fluency batches, Mind Nutrients invites, and MBA/Non-MBA city chapters open fresh seats every week ahead of weekend sessions.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer reveal reveal-up">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand magnetic" data-strength="0.22">
+          <span class="brand-mark brand-logo-badge"><img src="logo.png" alt="InteractUP Logo" class="brand-logo-img" /></span>
+          <span class="brand-text"><strong>INTERACTUP</strong><small>Accelerating Potential</small></span>
+        </a>
+        <p>A national student-led community of builders, speakers, and creative minds upskilling, connecting, and growing beyond limits.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="initiatives.html">Initiatives</a></li>
+          <li><a href="events.html">Events &amp; Gallery</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Programs</h4>
+        <ul class="footer-links">
+          <li><a href="immersion.html">Delhi Immersion</a></li>
+          <li><a href="contact.html">Application Portal</a></li>
+          <li><a href="index.html#experience-hub">30s Speaker Booth</a></li>
+          <li><a href="index.html#faq">Voices &amp; FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Partnerships &amp; Admin</h4>
+        <p class="footer-note">Have college partnership or sponsorship queries? Reach our team directly:</p>
+        <a href="https://wa.me/918383848516" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm footer-cta magnetic" data-strength="0.28">Chat on WhatsApp ↗</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 InteractUp Community. All rights reserved.</span>
+      <span>Built for students, speakers &amp; builders across India.</span>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTopBtn" type="button" aria-label="Scroll back to top" title="Back to top">↑</button>
+</body>
+</html>
