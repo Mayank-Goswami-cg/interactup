@@ -24,6 +24,27 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* ---------------------------------------------------------
+     1B. AUTOMATIC ACTIVE PAGE INDICATOR (NAVBAR, DRAWER & FOOTER)
+     --------------------------------------------------------- */
+  const currentFile = (() => {
+    const seg = window.location.pathname.split("/").filter(Boolean).pop() || "index.html";
+    return seg.includes(".") ? seg.toLowerCase() : (seg === "interactup" ? "index.html" : `${seg.toLowerCase()}.html`);
+  })();
+
+  document.querySelectorAll(".nav-links a, .drawer-link, .footer-links a").forEach((link) => {
+    const href = (link.getAttribute("href") || "").split("#")[0].toLowerCase();
+    if (!href) return;
+    const isMatch = href === currentFile || (currentFile === "index.html" && (href === "" || href === "index.html"));
+    if (isMatch) {
+      link.classList.add("active");
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.classList.remove("active");
+      link.removeAttribute("aria-current");
+    }
+  });
+
+  /* ---------------------------------------------------------
      2. HERO COUNT-UP STATS (TRIGGERED ON ENTRANCE COMPLETE)
      --------------------------------------------------------- */
   let countersStarted = false;
@@ -1550,5 +1571,90 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     window.open(waUrl, "_blank", "noopener,noreferrer");
     contactInquiryForm.reset();
+  });
+
+  /* ---------------------------------------------------------
+     19. MEMBER PROFILE PAGE (EDIT & PERSIST + COPY CERT ID)
+     --------------------------------------------------------- */
+  const editProfileBtn = document.getElementById("editProfileBtn");
+  const cancelEditProfileBtn = document.getElementById("cancelEditProfileBtn");
+  const editProfilePanel = document.getElementById("editProfilePanel");
+  const editProfileForm = document.getElementById("editProfileForm");
+  const profName = document.getElementById("profName");
+  const profAvatar = document.getElementById("profAvatar");
+  const profHeadline = document.getElementById("profHeadline");
+  const profLocation = document.getElementById("profLocation");
+  const profBio = document.getElementById("profBio");
+  const profLinkedInLink = document.getElementById("profLinkedInLink");
+
+  const getInitials = (name) =>
+    name
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((w) => w[0]?.toUpperCase() || "")
+      .join("") || "IU";
+
+  const applyProfileData = (data) => {
+    if (!data) return;
+    if (profName && data.name) profName.textContent = data.name;
+    if (profAvatar && data.name) profAvatar.textContent = getInitials(data.name);
+    if (profHeadline && data.headline) profHeadline.textContent = data.headline;
+    if (profLocation && data.college) profLocation.textContent = data.college;
+    if (profBio && data.bio) profBio.textContent = data.bio;
+    if (profLinkedInLink && data.linkedin) profLinkedInLink.href = data.linkedin;
+  };
+
+  if (profName) {
+    try {
+      const savedProfile = JSON.parse(localStorage.getItem("interactup_profile_v1") || "null");
+      applyProfileData(savedProfile);
+    } catch (e) {}
+
+    editProfileBtn?.addEventListener("click", () => {
+      if (!editProfilePanel) return;
+      const isHidden = editProfilePanel.hidden;
+      editProfilePanel.hidden = !isHidden;
+      if (isHidden) {
+        document.getElementById("editName").value = profName?.textContent || "";
+        document.getElementById("editHeadline").value = profHeadline?.textContent || "";
+        document.getElementById("editCollege").value = profLocation?.textContent || "";
+        document.getElementById("editBio").value = profBio?.textContent.trim() || "";
+        document.getElementById("editLinkedIn").value = profLinkedInLink?.href || "";
+      }
+    });
+
+    cancelEditProfileBtn?.addEventListener("click", () => {
+      if (editProfilePanel) editProfilePanel.hidden = true;
+    });
+
+    editProfileForm?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nextData = {
+        name: document.getElementById("editName")?.value.trim() || "Ananya Verma",
+        headline: document.getElementById("editHeadline")?.value.trim() || "",
+        college: document.getElementById("editCollege")?.value.trim() || "",
+        bio: document.getElementById("editBio")?.value.trim() || "",
+        linkedin: document.getElementById("editLinkedIn")?.value.trim() || "https://lnkd.in/dD9iUi76"
+      };
+      applyProfileData(nextData);
+      try {
+        localStorage.setItem("interactup_profile_v1", JSON.stringify(nextData));
+      } catch (err) {}
+      if (editProfilePanel) editProfilePanel.hidden = true;
+    });
+  }
+
+  document.querySelectorAll(".copy-cert-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const certId = btn.dataset.cert || "";
+      if (!certId) return;
+      navigator.clipboard?.writeText(certId).catch(() => {});
+      const prev = btn.textContent;
+      btn.textContent = "Copied ✓";
+      window.setTimeout(() => {
+        btn.textContent = prev;
+      }, 1500);
+    });
   });
 });
