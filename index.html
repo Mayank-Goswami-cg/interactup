@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InteractUp — Student Leadership, Public Speaking & Wellness Community</title>
+  <meta name="description" content="InteractUp is a 100% free student-led leadership, public speaking, and wellness ecosystem across 45+ Indian colleges. Conquer stage fear and build lifelong circles." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600;1,700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("interactup_theme_v2");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        } else {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="index.css" />
+  <script src="index.js" defer></script>
+</head>
+<body>
+  <!-- Unique Signature Entrance Preloader -->
+  <div class="entrance-overlay" id="entranceOverlay" aria-hidden="true">
+    <div class="curtain-accent curtain-accent-top"></div>
+    <div class="curtain-accent curtain-accent-bottom"></div>
+    <div class="curtain-panel curtain-top"></div>
+    <div class="curtain-panel curtain-bottom"></div>
+    <div class="entrance-glow"></div>
+    <div class="entrance-rings">
+      <span></span><span></span><span></span>
+    </div>
+
+    <div class="entrance-stage">
+      <div class="entrance-crest">
+        <div class="crest-orbit"><span class="crest-orbit-dot"></span></div>
+        <svg viewBox="0 0 80 80" fill="none">
+          <circle class="crest-ring-outer" cx="40" cy="40" r="34" stroke-width="1.5" />
+          <circle class="crest-ring-inner" cx="40" cy="40" r="24" stroke-width="1.5" stroke-dasharray="4 4" />
+          <path class="crest-bubble" d="M24 31C24 26.58 27.58 23 32 23H48C52.42 23 56 26.58 56 31V43C56 47.42 52.42 51 48 51H36L26 58V51C24.75 50.1 24 47.9 24 43V31Z" stroke-width="2.2" stroke-linejoin="round" />
+          <path class="crest-spark" d="M40 31V43M34 37L40 31L46 37" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <div class="entrance-kicker">National Student Leadership Ecosystem</div>
+
+      <div class="entrance-brand-mask">
+        <div class="entrance-brand" aria-label="InteractUp">
+          <span style="--ch:0">I</span><span style="--ch:1">N</span><span style="--ch:2">T</span><span style="--ch:3">E</span><span style="--ch:4">R</span><span style="--ch:5">A</span><span style="--ch:6">C</span><span style="--ch:7">T</span><span class="serif-italic" style="--ch:8">U</span><span class="serif-italic" style="--ch:9">p</span>
+        </div>
+      </div>
+
+      <div class="entrance-thread"></div>
+
+      <div class="entrance-words">
+        <span>Speak</span>
+        <span class="word-dot">•</span>
+        <span>Connect</span>
+        <span class="word-dot">•</span>
+        <span>Build</span>
+        <span class="word-dot">•</span>
+        <span>Rise</span>
+      </div>
+
+      <div class="entrance-meter">
+        <div class="entrance-progress-track">
+          <div class="entrance-progress-fill" id="entranceProgressFill"></div>
+        </div>
+        <span class="entrance-percent" id="entrancePercent">0%</span>
+      </div>
+    </div>
+
+    <button class="entrance-skip magnetic" data-strength="0.32" id="skipEntranceBtn" type="button" aria-label="Skip intro animation">
+      Skip Intro →
+    </button>
+  </div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Interactive Living Background (Canvas Particles + Grid + Shimmer + Morphing Orbs) -->
+  <div class="ambient-bg" aria-hidden="true">
+    <canvas class="bg-canvas" id="bgCanvas"></canvas>
+    <div class="bg-grid"></div>
+    <div class="bg-shimmer"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <!-- Floating Scroll Chapter Rail (Desktop) -->
+  <nav class="chapter-rail" aria-label="Page sections">
+    <a href="#top" class="chapter-dot active" data-section="top" aria-label="Hero"><span>Top</span></a>
+    <a href="#pillars" class="chapter-dot" data-section="pillars" aria-label="Core Pillars"><span>Pillars</span></a>
+    <a href="#experience-hub" class="chapter-dot" data-section="experience-hub" aria-label="Interactive Hub"><span>Hub</span></a>
+    <a href="#conversations" class="chapter-dot" data-section="conversations" aria-label="Chat Lounge"><span>Lounge</span></a>
+    <a href="#initiatives" class="chapter-dot" data-section="initiatives" aria-label="Initiatives"><span>Programs</span></a>
+    <a href="#journey" class="chapter-dot" data-section="journey" aria-label="4-Week Journey"><span>Journey</span></a>
+    <a href="#immersion" class="chapter-dot" data-section="immersion" aria-label="University Immersion"><span>Immersion</span></a>
+    <a href="#portal" class="chapter-dot" data-section="portal" aria-label="Application Portal"><span>Apply</span></a>
+    <a href="#faq" class="chapter-dot" data-section="faq" aria-label="Voices & FAQ"><span>FAQ</span></a>
+  </nav>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="InteractUp Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="9" fill="url(#brandGrad)"/>
+            <path d="M9 11.5C9 10.12 10.12 9 11.5 9H20.5C21.88 9 23 10.12 23 11.5V17.5C23 18.88 21.88 20 20.5 20H14L10 23.5V20C9.45 19.65 9 18.7 9 17.5V11.5Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="13.5" cy="14.5" r="1.2" fill="#fff"/>
+            <circle cx="18.5" cy="14.5" r="1.2" fill="#fff"/>
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop class="brand-stop-1" stop-color="#4E2E1B"/>
+                <stop class="brand-stop-2" offset="1" stop-color="#B88B64"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>INTERACTUP</strong>
+          <small>Accelerating Potential</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#pillars">Pillars</a>
+        <a href="#experience-hub">Hub</a>
+        <a href="#conversations">Lounge</a>
+        <a href="#initiatives">Initiatives</a>
+        <a href="#journey">Journey</a>
+        <a href="#immersion">Immersion</a>
+        <a href="#portal">Apply</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Switch Light / Dark Mode">
+          <span class="theme-icon-sun" aria-hidden="true">☀️</span>
+          <span class="theme-icon-moon" aria-hidden="true">🌙</span>
+        </button>
+        <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm nav-cta">
+          Join WhatsApp
+        </a>
+        <button class="hamburger" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer-links" aria-label="Mobile Navigation">
+      <a href="#pillars" class="drawer-link">Core Pillars</a>
+      <a href="#experience-hub" class="drawer-link">Interactive Hub</a>
+      <a href="#conversations" class="drawer-link">Community Chat Lounge</a>
+      <a href="#initiatives" class="drawer-link">Initiatives &amp; Gallery</a>
+      <a href="#journey" class="drawer-link">4-Week Growth Journey</a>
+      <a href="#immersion" class="drawer-link">University Immersion</a>
+      <a href="#portal" class="drawer-link">Application Portal</a>
+      <a href="#faq" class="drawer-link">Voices &amp; FAQ</a>
+      <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" class="btn btn-primary drawer-cta">
+        Join Official WhatsApp
+      </a>
+    </nav>
+  </div>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="pill-badge hero-anim" style="--delay: 40ms">
+            <span class="pulse-dot"></span>
+            <span>14+ Active Initiatives • 100% Free Community</span>
+          </div>
+
+          <h1 class="hero-title hero-anim" style="--delay: 140ms">
+            You don’t have to be <span class="serif-italic gradient-text">great</span> to start,
+            but you have to <span class="underline-accent">start</span> to be great.
+          </h1>
+
+          <p class="hero-subtitle hero-anim" style="--delay: 240ms">
+            InteractUp is India’s student-led ecosystem for ambitious minds. Conquer stage fear,
+            master impromptu speaking, join curated wellness circles, and build zero-ego career alliances.
+          </p>
+
+          <div class="hero-cta-group hero-anim" style="--delay: 340ms">
+            <a href="#experience-hub" class="btn btn-primary btn-lg">
+              Find Your Circle
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-lg">
+              Join Official WhatsApp
+            </a>
+          </div>
+
+          <div class="hero-stats hero-anim" style="--delay: 440ms">
+            <div class="stat-item">
+              <strong class="count-up" data-target="5000" data-suffix="+">0</strong>
+              <span>Students Empowered</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <strong class="count-up" data-target="45" data-suffix="+">0</strong>
+              <span>Premier Colleges</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <strong class="count-up" data-target="120" data-suffix="+">0</strong>
+              <span>Debate Showcases</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Hero Showcase Deck -->
+        <div class="hero-visual hero-anim hero-anim-deck" style="--delay: 280ms">
+          <div class="deck-aura" aria-hidden="true"></div>
+          <div class="deck-card spotlight-card tilt-card">
+            <div class="deck-header">
+              <span class="deck-live-badge"><span class="pulse-dot"></span> Live Ecosystem</span>
+              <div class="deck-dots" role="tablist" aria-label="Hero showcase slides">
+                <button class="deck-dot active" data-slide="0" aria-label="Slide 1"></button>
+                <button class="deck-dot" data-slide="1" aria-label="Slide 2"></button>
+                <button class="deck-dot" data-slide="2" aria-label="Slide 3"></button>
+                <button class="deck-dot" data-slide="3" aria-label="Slide 4"></button>
+              </div>
+            </div>
+
+            <div class="deck-slides" id="heroDeck">
+              <article class="deck-slide active">
+                <span class="slide-tag tag-coral">Public Speaking</span>
+                <h3>Eliminate Stage Fear Weekly</h3>
+                <p>Crush speaking anxiety in Mrs. Shweta Shukla’s small-group certified fluency batches and weekend impromptu debates.</p>
+                <a href="https://forms.gle/SZy3e6jAoV2F4b1NA" target="_blank" rel="noopener noreferrer" class="slide-link">Apply for Fluency Batch →</a>
+              </article>
+
+              <article class="deck-slide">
+                <span class="slide-tag tag-mint">Wellness &amp; Support</span>
+                <h3>Connect Circle Wellness Mixer</h3>
+                <p>Join curated emotional wellness circles of 10–12 peers where strangers become genuine support systems.</p>
+                <a href="https://forms.gle/EJ5njy2RpcLyCZdo7" target="_blank" rel="noopener noreferrer" class="slide-link">Join Connect Circle →</a>
+              </article>
+
+              <article class="deck-slide">
+                <span class="slide-tag tag-amber">Active Competition</span>
+                <h3>Soft Skills Casing Challenge</h3>
+                <p>Solve practical business and social problems in friendly teams of 3 to sharpen leadership and structured thinking.</p>
+                <a href="#portal" class="slide-link">Explore Registration →</a>
+              </article>
+
+              <article class="deck-slide">
+                <span class="slide-tag tag-violet">Organic Networking</span>
+                <h3>Zero-Ego Career Alliances</h3>
+                <p>Students, MBAs, CAs, founders, and creatives collaborating openly—sharing referrals, skills, and real opportunities.</p>
+                <a href="#experience-hub" class="slide-link">Match Your Profile →</a>
+              </article>
+            </div>
+
+            <div class="deck-footer">
+              <div class="avatar-stack" aria-hidden="true">
+                <span>A</span><span>S</span><span>R</span><span>K</span>
+              </div>
+              <p><strong>5,000+ builders</strong> active online this week</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE TICKER -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span>✦ 14+ Inclusive Initiatives</span>
+        <span>✦ 45+ Premier Colleges</span>
+        <span>✦ Weekly Certified Fluency</span>
+        <span>✦ Connect Circle Wellness</span>
+        <span>✦ New Delhi Immersion Program</span>
+        <span>✦ 100% Free Student Access</span>
+        <span>✦ Mock Press &amp; Impromptu Debates</span>
+        <span>✦ 14+ Inclusive Initiatives</span>
+        <span>✦ 45+ Premier Colleges</span>
+        <span>✦ Weekly Certified Fluency</span>
+        <span>✦ Connect Circle Wellness</span>
+        <span>✦ New Delhi Immersion Program</span>
+        <span>✦ 100% Free Student Access</span>
+        <span>✦ Mock Press &amp; Impromptu Debates</span>
+      </div>
+    </div>
+
+    <!-- CORE PILLARS -->
+    <section class="section" id="pillars">
+      <div class="container">
+        <div class="section-head reveal reveal-up">
+          <span class="eyebrow">Our Growth Promise</span>
+          <h2>Development &amp; <span class="serif-italic gradient-text">Happiness</span></h2>
+          <p>Three foundational pillars engineered to make you more articulate, resilient, and genuinely supported.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 0">
+            <div class="pillar-icon icon-coral">🤝</div>
+            <h3>Supportive Peer Network</h3>
+            <p>No card-swapping ego. College students, MBAs, CAs, founders, and creatives connect as authentic peers who share feedback and referrals freely.</p>
+            <ul class="pillar-meta">
+              <li>MBA &amp; Non-MBA Chapters</li>
+              <li>Weekly Hard-Skills Micro-Sharing</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 1">
+            <div class="pillar-icon icon-mint">🎙️</div>
+            <h3>Fearless Impromptu Expression</h3>
+            <p>Replace hesitation with executive presence through 30-second drills, Mock Press simulations, and Mrs. Shweta Shukla’s 4-person coaching batches.</p>
+            <ul class="pillar-meta">
+              <li>Certified Fluency Batches</li>
+              <li>120+ Debate Showcases</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 2">
+            <div class="pillar-icon icon-amber">🌿</div>
+            <h3>Wellness &amp; Authentic Bonds</h3>
+            <p>Curated 10–12 person Connect Circles built around emotional safety, active listening, and real-world friendships that last beyond college.</p>
+            <ul class="pillar-meta">
+              <li>100% Free Safe Spaces</li>
+              <li>Offline City Meetups</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE EXPERIENCE HUB -->
+    <section class="section hub-section" id="experience-hub">
+      <div class="container">
+        <div class="section-head reveal reveal-up">
+          <span class="eyebrow">Interactive Studio</span>
+          <h2>Experience InteractUp <span class="serif-italic gradient-text">Live</span></h2>
+          <p>Test your impromptu speaking, match with your ideal circle, or simulate our pause-safe Streak Ladder.</p>
+        </div>
+
+        <div class="hub-shell reveal reveal-scale">
+          <div class="hub-tabs" role="tablist" aria-label="Interactive InteractUp Tools">
+            <button class="hub-tab active" role="tab" aria-selected="true" data-tab="booth">
+              <span>🎙️</span> 30s Speaker Booth
+            </button>
+            <button class="hub-tab" role="tab" aria-selected="false" data-tab="matchmaker">
+              <span>🧭</span> Circle Matchmaker
+            </button>
+            <button class="hub-tab" role="tab" aria-selected="false" data-tab="streak">
+              <span>🏆</span> Streak Arena
+            </button>
+          </div>
+
+          <!-- TAB 1: 30s SPEAKER BOOTH -->
+          <div class="hub-panel active" id="tab-booth" role="tabpanel">
+            <div class="booth-grid">
+              <div class="booth-info">
+                <span class="slide-tag tag-coral">Stage Anxiety Annihilator</span>
+                <h3>The 30-Second Speaker Booth</h3>
+                <p>Click <strong>Start Challenge</strong> to receive a spontaneous prompt. Speak out loud for 30 seconds and receive an instant confidence &amp; pacing diagnostic.</p>
+                <div class="booth-features">
+                  <div><strong>Real-Time Waveform</strong><span>Reactive audio frequency visualizer</span></div>
+                  <div><strong>Diagnostic Scorecard</strong><span>Pacing, energy &amp; fluency estimate</span></div>
+                </div>
+              </div>
+
+              <div class="booth-stage" id="boothStage">
+                <div class="topic-box">
+                  <small>YOUR IMPROMPTU TOPIC</small>
+                  <p id="boothTopic">Press "Start 30s Challenge" to generate your topic...</p>
+                </div>
+
+                <div class="booth-timer-wrap">
+                  <svg class="timer-ring" viewBox="0 0 120 120" aria-hidden="true">
+                    <circle class="ring-bg" cx="60" cy="60" r="52" />
+                    <circle class="ring-progress" id="timerRing" cx="60" cy="60" r="52" />
+                  </svg>
+                  <div class="timer-value" id="boothTimer">30s</div>
+                </div>
+
+                <div class="waveform" id="waveform" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+
+                <div class="booth-controls">
+                  <button class="btn btn-primary" id="boothStartBtn" type="button">Start 30s Challenge</button>
+                  <button class="btn btn-glass" id="boothResetBtn" type="button" hidden>Try Another Topic</button>
+                </div>
+
+                <div class="booth-result" id="boothResult" hidden></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: CIRCLE MATCHMAKER -->
+          <div class="hub-panel" id="tab-matchmaker" role="tabpanel">
+            <div class="match-wrap">
+              <div class="match-progress-bar">
+                <div class="match-progress-fill" id="matchProgress"></div>
+              </div>
+              <div class="match-step-label" id="matchStepLabel">Step 1 of 3</div>
+
+              <div id="matchQuestionArea"></div>
+              <div id="matchResultArea" hidden></div>
+            </div>
+          </div>
+
+          <!-- TAB 3: STREAK ARENA -->
+          <div class="hub-panel" id="tab-streak" role="tabpanel">
+            <div class="streak-grid">
+              <div class="streak-ladder" id="streakLadder">
+                <div class="ladder-step" data-level="0"><span>🌱</span> Newcomer</div>
+                <div class="ladder-step" data-level="1"><span>🥉</span> Bronze Medal Level 2</div>
+                <div class="ladder-step" data-level="2"><span>🥉</span> Bronze Medal Level 1</div>
+                <div class="ladder-step" data-level="3"><span>🥈</span> Silver Medal Level 2</div>
+                <div class="ladder-step" data-level="4"><span>🥈</span> Silver Medal Level 1</div>
+                <div class="ladder-step" data-level="5"><span>🥇</span> Gold Medal Level 2</div>
+                <div class="ladder-step" data-level="6"><span>👑</span> Gold Medal Level 1 (Max)</div>
+              </div>
+
+              <div class="streak-controls-panel">
+                <span class="slide-tag tag-mint">Pauses on Loss • Never Resets</span>
+                <h3>Certificate Streak Simulator</h3>
+                <p>Losing a debate or challenge never resets your hard-earned rank—your level pauses safely and every certificate carries a LinkedIn verification ID.</p>
+
+                <div class="streak-stats-row">
+                  <div class="streak-stat">
+                    <small>Current Rank</small>
+                    <strong id="streakRankText">Newcomer</strong>
+                  </div>
+                  <div class="streak-stat">
+                    <small>Win Streak</small>
+                    <strong id="streakCountText">0</strong>
+                  </div>
+                </div>
+
+                <div class="streak-buttons">
+                  <button class="btn btn-primary" id="winMatchBtn" type="button">Win Match (+1)</button>
+                  <button class="btn btn-glass" id="loseMatchBtn" type="button">Lose Match (Pause)</button>
+                  <button class="btn btn-ghost" id="resetStreakBtn" type="button">Reset</button>
+                </div>
+
+                <div class="streak-log" id="streakLog" aria-live="polite">
+                  Ready to simulate! Click <strong>Win Match</strong> to climb toward Gold 1.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE COMMUNITY CHAT LOUNGE -->
+    <section class="section lounge-section" id="conversations">
+      <div class="container">
+        <div class="section-head reveal reveal-up">
+          <span class="eyebrow">Real-Time Community Pulse</span>
+          <h2>Inside the <span class="serif-italic gradient-text">Conversation</span> Lounge</h2>
+          <p>Switch between active InteractUp circles to preview live prompts, peer feedback, and zero-ego discussions happening daily.</p>
+        </div>
+
+        <div class="lounge-shell spotlight-card reveal reveal-scale">
+          <aside class="lounge-sidebar">
+            <div class="lounge-sidebar-head">
+              <span class="pulse-dot"></span>
+              <strong>Active Channels</strong>
+            </div>
+
+            <div class="channel-list" role="tablist" aria-label="Community chat channels">
+              <button class="channel-btn active" type="button" data-channel="fluency">
+                <span class="channel-hash">#</span>
+                <div>
+                  <strong>fluency-batch</strong>
+                  <small>Stage fear &amp; 30s drills</small>
+                </div>
+                <span class="channel-count">142</span>
+              </button>
+              <button class="channel-btn" type="button" data-channel="wellness">
+                <span class="channel-hash">#</span>
+                <div>
+                  <strong>connect-circle</strong>
+                  <small>Wellness &amp; listening</small>
+                </div>
+                <span class="channel-count">98</span>
+              </button>
+              <button class="channel-btn" type="button" data-channel="debates">
+                <span class="channel-hash">#</span>
+                <div>
+                  <strong>mock-press-arena</strong>
+                  <small>Weekend debate prep</small>
+                </div>
+                <span class="channel-count">214</span>
+              </button>
+              <button class="channel-btn" type="button" data-channel="builders">
+                <span class="channel-hash">#</span>
+                <div>
+                  <strong>blueprint-syndicate</strong>
+                  <small>Co-founders &amp; referrals</small>
+                </div>
+                <span class="channel-count">76</span>
+              </button>
+            </div>
+
+            <div class="lounge-sidebar-foot">
+              <p>Every circle is moderated by student leads &amp; mentors—zero spam, zero ego.</p>
+              <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm btn-block">
+                Join Live WhatsApp Hub ↗
+              </a>
+            </div>
+          </aside>
+
+          <div class="lounge-stage">
+            <div class="lounge-topbar">
+              <div>
+                <h3 id="loungeChannelTitle"># fluency-batch</h3>
+                <p id="loungeChannelSub">Mrs. Shweta Shukla’s 4-person certified speaking &amp; pacing room</p>
+              </div>
+              <span class="slide-tag tag-mint" id="loungeOnlineBadge">38 speaking now</span>
+            </div>
+
+            <div class="chat-feed" id="chatFeed" aria-live="polite"></div>
+
+            <div class="chat-typing" id="chatTyping">
+              <span class="typing-dots"><span></span><span></span><span></span></span>
+              <span id="typingLabel">Aarav is typing a prompt reply...</span>
+            </div>
+
+            <form class="chat-composer" id="chatComposerForm">
+              <div class="quick-replies" id="quickReplies">
+                <button type="button" class="quick-reply-chip" data-msg="Count me in for tonight’s 30s drill!">Count me in for tonight’s 30s drill!</button>
+                <button type="button" class="quick-reply-chip" data-msg="How do I join the next 4-person batch?">How do I join the next 4-person batch?</button>
+                <button type="button" class="quick-reply-chip" data-msg="Sharing my feedback from today’s Mock Press 👋">Sharing my feedback 👋</button>
+              </div>
+              <div class="composer-row">
+                <input type="text" id="chatInput" placeholder="Try sending a preview message in this lounge..." maxlength="140" autocomplete="off" />
+                <button type="submit" class="btn btn-primary btn-sm">Send →</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INITIATIVES & LIVE GALLERY -->
+    <section class="section" id="initiatives">
+      <div class="container">
+        <div class="section-head reveal reveal-up">
+          <span class="eyebrow">Ecosystem &amp; Archive</span>
+          <h2>Programs, Clubs &amp; <span class="serif-italic gradient-text">Live Moments</span></h2>
+          <p>Filter across speaking cohorts, wellness spaces, startup syndicates, and mock press archives.</p>
+        </div>
+
+        <div class="filter-bar reveal reveal-up" role="group" aria-label="Filter initiatives">
+          <button class="filter-pill active" data-filter="all">All Initiatives</button>
+          <button class="filter-pill" data-filter="speaking">Speaking &amp; Debates</button>
+          <button class="filter-pill" data-filter="wellness">Wellness &amp; Arts</button>
+          <button class="filter-pill" data-filter="builders">Startups &amp; Skills</button>
+          <button class="filter-pill" data-filter="professionals">Professionals</button>
+        </div>
+
+        <div class="initiatives-grid" id="initiativesGrid">
+          <article class="init-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 0" data-cat="speaking">
+            <div class="init-top">
+              <span class="slide-tag tag-coral">Coaching</span>
+              <span class="init-badge">4-Person Batch</span>
+            </div>
+            <h3>Certified Fluency Coaching</h3>
+            <p>Small-group weekly speaking sessions led by Mrs. Shweta Shukla to conquer hesitation and structure crisp arguments.</p>
+            <a href="https://forms.gle/SZy3e6jAoV2F4b1NA" target="_blank" rel="noopener noreferrer" class="init-link">Register Free →</a>
+          </article>
+
+          <article class="init-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 1" data-cat="wellness">
+            <div class="init-top">
+              <span class="slide-tag tag-mint">Wellness</span>
+              <span class="init-badge">10–12 Peers</span>
+            </div>
+            <h3>Connect Circle Mixer</h3>
+            <p>Curated emotional wellness circles built on zero judgment, peer support, and authentic lifelong friendships.</p>
+            <a href="https://forms.gle/EJ5njy2RpcLyCZdo7" target="_blank" rel="noopener noreferrer" class="init-link">Join Circle →</a>
+          </article>
+
+          <article class="init-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 2" data-cat="speaking">
+            <div class="init-top">
+              <span class="slide-tag tag-amber">Live Archive</span>
+              <span class="init-badge">Mock Press</span>
+            </div>
+            <h3>Mock Press &amp; Debate Battles</h3>
+            <p>High-energy cross-examination roleplays and weekend debate showcases where students practice spontaneous wit under pressure.</p>
+            <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" class="init-link">Join Next Session →</a>
+          </article>
+
+          <article class="init-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 3" data-cat="builders">
+            <div class="init-top">
+              <span class="slide-tag tag-violet">Startup Launch</span>
+              <span class="init-badge">Co-Founders</span>
+            </div>
+            <h3>Blueprint Syndicate Partners</h3>
+            <p>Co-create business blueprints, validate venture concepts, and partner with student builders to lead real startup initiatives.</p>
+            <a href="https://forms.gle/HYiU5XBBmQqhFTzx6" target="_blank" rel="noopener noreferrer" class="init-link">Pitch &amp; Partner →</a>
+          </article>
+
+          <article class="init-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 4" data-cat="builders">
+            <div class="init-top">
+              <span class="slide-tag tag-mint">Invite-Only</span>
+              <span class="init-badge">Hard Skills</span>
+            </div>
+            <h3>Mind Nutrients Peer Network</h3>
+            <p>Weekly micro-sharing network focused on practical frameworks, finance, consulting casing, and actionable career intelligence.</p>
+            <a href="https://forms.gle/HPDf9FKAobU9k91t7" target="_blank" rel="noopener noreferrer" class="init-link">Request Invite →</a>
+          </article>
+
+          <article class="init-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 5" data-cat="wellness">
+            <div class="init-top">
+              <span class="slide-tag tag-coral">Theatre &amp; Arts</span>
+              <span class="init-badge">Live Meetups</span>
+            </div>
+            <h3>Weirdo Theatre Collective</h3>
+            <p>Expressive writing, script-reading, improv games, and live acting meetups for storytellers and stage enthusiasts.</p>
+            <a href="https://forms.gle/PW6s6u4vn4RMKpxs8" target="_blank" rel="noopener noreferrer" class="init-link">Volunteer &amp; Act →</a>
+          </article>
+
+          <article class="init-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 6" data-cat="professionals">
+            <div class="init-top">
+              <span class="slide-tag tag-amber">MBA / CA</span>
+              <span class="init-badge">City Chapters</span>
+            </div>
+            <h3>Professionals Group (MBA / CA)</h3>
+            <p>Connect in city-level networking meetups tailored for MBA aspirants, B-school students, CAs, and finance leaders.</p>
+            <a href="https://forms.gle/VrsZXdP883nYTSEh6" target="_blank" rel="noopener noreferrer" class="init-link">Join Chapter →</a>
+          </article>
+
+          <article class="init-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 7" data-cat="professionals">
+            <div class="init-top">
+              <span class="slide-tag tag-violet">Corporate</span>
+              <span class="init-badge">Referrals</span>
+            </div>
+            <h3>Professionals Group (Non-MBA)</h3>
+            <p>Unlock local corporate chapters, organic referrals, operations skills exchange, and LinkedIn personal branding momentum.</p>
+            <a href="https://forms.gle/LbWEk6DzjZNLBHP2A" target="_blank" rel="noopener noreferrer" class="init-link">Open Form →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-WEEK TRANSFORMATION JOURNEY & EXECUTIVE BENEFITS -->
+    <section class="section journey-section" id="journey">
+      <div class="container">
+        <div class="section-head reveal reveal-up">
+          <span class="eyebrow">End-to-End Growth Path</span>
+          <h2>Your First <span class="serif-italic gradient-text">30 Days</span> at InteractUp</h2>
+          <p>Explore how shy newcomers transform into confident communicators, circle hosts, and verified leaders in four structured weeks.</p>
+        </div>
+
+        <div class="journey-shell reveal reveal-up">
+          <div class="journey-steps" role="tablist" aria-label="4-week roadmap">
+            <button class="journey-step active" type="button" data-week="0">
+              <span class="week-num">01</span>
+              <div>
+                <strong>Week 1 • Icebreaker</strong>
+                <small>Conquer microphone hesitation</small>
+              </div>
+            </button>
+            <button class="journey-step" type="button" data-week="1">
+              <span class="week-num">02</span>
+              <div>
+                <strong>Week 2 • Connect Circle</strong>
+                <small>Build your 10–12 peer tribe</small>
+              </div>
+            </button>
+            <button class="journey-step" type="button" data-week="2">
+              <span class="week-num">03</span>
+              <div>
+                <strong>Week 3 • Mock Press</strong>
+                <small>Think fast under pressure</small>
+              </div>
+            </button>
+            <button class="journey-step" type="button" data-week="3">
+              <span class="week-num">04</span>
+              <div>
+                <strong>Week 4 • Lead &amp; Verify</strong>
+                <small>Earn certificates &amp; referrals</small>
+              </div>
+            </button>
+          </div>
+
+          <div class="journey-detail spotlight-card" id="journeyDetail">
+            <div class="journey-progress-rail"><span id="journeyProgressFill"></span></div>
+            <div class="journey-detail-body" id="journeyDetailBody"></div>
+          </div>
+        </div>
+
+        <div class="benefits-header reveal reveal-up">
+          <h3>Executive &amp; Member <span class="serif-italic gradient-text">Privileges</span></h3>
+          <p>Every active participant unlocks practical tools, mentorship, and verified credentials—without paywalls.</p>
+        </div>
+
+        <div class="benefits-grid">
+          <article class="benefit-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 0">
+            <span class="benefit-num">01</span>
+            <h4>LinkedIn-Verified Credentials</h4>
+            <p>Every debate milestone and fluency graduation carries a unique verification ID ready for your LinkedIn featured section.</p>
+          </article>
+          <article class="benefit-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 1">
+            <span class="benefit-num">02</span>
+            <h4>Pause-Safe Streak Shield</h4>
+            <p>Never fear losing progress—taking a break or losing a round pauses your medal tier cleanly without resetting you to zero.</p>
+          </article>
+          <article class="benefit-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 2">
+            <span class="benefit-num">03</span>
+            <h4>4-Person Intimate Batches</h4>
+            <p>No crowded 100-person webinars where you stay muted. Speak multiple times every session with personalized coach notes.</p>
+          </article>
+          <article class="benefit-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 3">
+            <span class="benefit-num">04</span>
+            <h4>Zero-Ego City Chapters</h4>
+            <p>Meet MBAs, CAs, engineers, designers, and founders across Delhi NCR, Mumbai, Bengaluru, and 45+ campus networks.</p>
+          </article>
+          <article class="benefit-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 4">
+            <span class="benefit-num">05</span>
+            <h4>Co-Founder &amp; Case Syndicates</h4>
+            <p>Pitch startup blueprints, form 3-member soft-skills casing squads, and collaborate on live community initiatives.</p>
+          </article>
+          <article class="benefit-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 5">
+            <span class="benefit-num">06</span>
+            <h4>Creative &amp; Theatre Stage</h4>
+            <p>Unlock expressive storytelling, script-reading nights, and improv sessions inside the Weirdo Theatre Collective.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIVERSITY IMMERSION (NEW DELHI EDITION) -->
+    <section class="section immersion-section" id="immersion">
+      <div class="container immersion-grid">
+        <div class="immersion-copy reveal reveal-left">
+          <span class="eyebrow">Academic Immersion • New Delhi</span>
+          <h2>Where Academic Theory Meets <span class="serif-italic gradient-text">Real-World Execution</span></h2>
+          <p>InteractUp partners with universities and colleges to deliver customizable 2–7 day immersion programmes in New Delhi—combining live market sprints, strategic mind games, and structured behavioural observation.</p>
+
+          <div class="immersion-highlights">
+            <div class="imm-chip"><strong>2–7 Days</strong><span>Flexible Duration</span></div>
+            <div class="imm-chip"><strong>20+ Students</strong><span>Minimum Cohort</span></div>
+            <div class="imm-chip"><strong>₹3,000</strong><span>Per Student / Day</span></div>
+          </div>
+
+          <ul class="immersion-list">
+            <li>Live Market &amp; Negotiation Sprints across Delhi NCR</li>
+            <li>Strategic Mind Games &amp; Case Simulation Labs</li>
+            <li>Structured Behavioural &amp; Leadership Observation Reports</li>
+          </ul>
+        </div>
+
+        <div class="immersion-calc spotlight-card tilt-card reveal reveal-right">
+          <h3>Estimate Cohort Investment</h3>
+          <p>Customize your department trip duration and student count for an instant budget estimate.</p>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <label for="daysRange">Program Duration</label>
+              <strong id="daysValue">4 Days</strong>
+            </div>
+            <input type="range" id="daysRange" min="2" max="7" value="4" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <label for="studentsRange">Cohort Size</label>
+              <strong id="studentsValue">30 Students</strong>
+            </div>
+            <input type="range" id="studentsRange" min="20" max="120" step="5" value="30" />
+          </div>
+
+          <div class="calc-output">
+            <span>Estimated Institutional Investment</span>
+            <strong id="calcTotal">₹3,60,000</strong>
+            <small>Base rate ₹3,000 / student / day • Customizable per department</small>
+          </div>
+
+          <a href="https://wa.me/918383848516?text=Hi%20InteractUp%20Team%2C%20we%20would%20like%20a%20New%20Delhi%20University%20Immersion%20proposal." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
+            Request Official Proposal on WhatsApp →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENTRALIZED APPLICATION PORTAL -->
+    <section class="section" id="portal">
+      <div class="container">
+        <div class="section-head reveal reveal-up">
+          <span class="eyebrow">Direct Access</span>
+          <h2>Centralized Application <span class="serif-italic gradient-text">Portal</span></h2>
+          <p>Every open registration form in one clean place. All student community matches are 100% free.</p>
+        </div>
+
+        <div class="portal-grid">
+          <a class="portal-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 0" href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer">
+            <div class="portal-top"><h4>InteractUp WhatsApp Official</h4><span class="tag-pill free">Free</span></div>
+            <p>Main entry point to communicate, interact, and join weekend debates.</p>
+            <span class="portal-cta">Open Group ↗</span>
+          </a>
+
+          <a class="portal-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 1" href="https://forms.gle/EJ5njy2RpcLyCZdo7" target="_blank" rel="noopener noreferrer">
+            <div class="portal-top"><h4>Connect Circle Registration</h4><span class="tag-pill free">Free</span></div>
+            <p>Join curated emotional wellness circles of 10–12 supportive peers.</p>
+            <span class="portal-cta">Apply Form ↗</span>
+          </a>
+
+          <a class="portal-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 2" href="https://forms.gle/SZy3e6jAoV2F4b1NA" target="_blank" rel="noopener noreferrer">
+            <div class="portal-top"><h4>Certified Fluency Coaching</h4><span class="tag-pill free">Free</span></div>
+            <p>Secure your seat in Mrs. Shweta Shukla’s weekly 4-person coaching.</p>
+            <span class="portal-cta">Apply Form ↗</span>
+          </a>
+
+          <a class="portal-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 3" href="https://lnkd.in/dD9iUi76" target="_blank" rel="noopener noreferrer">
+            <div class="portal-top"><h4>LinkedIn Personal Branding</h4><span class="tag-pill pro">Cohort</span></div>
+            <p>Accelerate your LinkedIn reach, authority, and selfless networking.</p>
+            <span class="portal-cta">Explore Cohort ↗</span>
+          </a>
+
+          <a class="portal-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 4" href="https://forms.gle/HPDf9FKAobU9k91t7" target="_blank" rel="noopener noreferrer">
+            <div class="portal-top"><h4>Mind Nutrients Peer Network</h4><span class="tag-pill invite">Invite</span></div>
+            <p>Apply to the invite-only weekly hard-skills micro-sharing network.</p>
+            <span class="portal-cta">Apply Form ↗</span>
+          </a>
+
+          <a class="portal-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 5" href="https://forms.gle/HYiU5XBBmQqhFTzx6" target="_blank" rel="noopener noreferrer">
+            <div class="portal-top"><h4>Blueprint Syndicate Partners</h4><span class="tag-pill free">Builders</span></div>
+            <p>Apply to co-create business ideas and co-lead startup projects.</p>
+            <span class="portal-cta">Apply Form ↗</span>
+          </a>
+
+          <a class="portal-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 6" href="https://forms.gle/PW6s6u4vn4RMKpxs8" target="_blank" rel="noopener noreferrer">
+            <div class="portal-top"><h4>Weirdo Theatre Collective</h4><span class="tag-pill free">Arts</span></div>
+            <p>Volunteer for writing, script-reading, and live acting meetups.</p>
+            <span class="portal-cta">Apply Form ↗</span>
+          </a>
+
+          <a class="portal-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 7" href="https://forms.gle/VrsZXdP883nYTSEh6" target="_blank" rel="noopener noreferrer">
+            <div class="portal-top"><h4>Professionals Group (MBA)</h4><span class="tag-pill free">Chapter</span></div>
+            <p>Submit details to join local MBA and CA city networking meetups.</p>
+            <span class="portal-cta">Apply Form ↗</span>
+          </a>
+
+          <a class="portal-card spotlight-card tilt-card reveal reveal-up" style="--stagger: 8" href="https://forms.gle/LbWEk6DzjZNLBHP2A" target="_blank" rel="noopener noreferrer">
+            <div class="portal-top"><h4>Professionals Group (Non-MBA)</h4><span class="tag-pill free">Chapter</span></div>
+            <p>Submit details to unlock local corporate chapters and referrals.</p>
+            <span class="portal-cta">Apply Form ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDENT VOICES & FAQ -->
+    <section class="section faq-section" id="faq">
+      <div class="container faq-layout">
+        <div class="voices-col reveal reveal-left">
+          <span class="eyebrow">Community Proof</span>
+          <h2>Voices Across <span class="serif-italic gradient-text">45+ Campuses</span></h2>
+          <p>Real reflections from students, MBA aspirants, and creators who started with zero confidence and found their voice.</p>
+
+          <div class="voices-stack">
+            <blockquote class="voice-card spotlight-card tilt-card">
+              <p>“My first 30-second drill felt terrifying. By week four in Mrs. Shweta Shukla’s 4-person batch, I anchored our college fest and cleared my summer internship GD.”</p>
+              <footer>
+                <span class="voice-avatar">A</span>
+                <div>
+                  <strong>Ananya Verma</strong>
+                  <small>B.Com (Hons), Delhi University</small>
+                </div>
+              </footer>
+            </blockquote>
+
+            <blockquote class="voice-card spotlight-card tilt-card">
+              <p>“Connect Circle didn’t feel like stiff networking—it felt like sitting with old friends who genuinely listen. Three of my closest city friends came from one mixer.”</p>
+              <footer>
+                <span class="voice-avatar">R</span>
+                <div>
+                  <strong>Rohan Kulkarni</strong>
+                  <small>MBA Candidate &amp; Casing Lead</small>
+                </div>
+              </footer>
+            </blockquote>
+
+            <blockquote class="voice-card spotlight-card tilt-card">
+              <p>“Mock Press taught me how to stay calm when thrown unexpected questions. That single skill changed how I handle client calls and startup pitches.”</p>
+              <footer>
+                <span class="voice-avatar">S</span>
+                <div>
+                  <strong>Sneha Iyer</strong>
+                  <small>Blueprint Syndicate Co-Builder</small>
+                </div>
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="faq-col reveal reveal-right">
+          <span class="eyebrow">Clear Answers</span>
+          <h2>Frequently Asked <span class="serif-italic gradient-text">Questions</span></h2>
+          <p>Everything you need to know before jumping into your first session.</p>
+
+          <div class="faq-list" id="faqList">
+            <div class="faq-item is-open">
+              <button class="faq-trigger" type="button" aria-expanded="true">
+                <span>Is InteractUp genuinely 100% free for students?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-body">
+                <p>Yes! All core student circles—including the Official WhatsApp Hub, Connect Circle Mixers, Weekend Debates, Mock Press, and Certified Fluency batches—are 100% free with zero hidden paywalls.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>What if I freeze up or have severe stage fear?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-body">
+                <p>You’re in the exact right place. You start in supportive 4-person batches or 10–12 peer Connect Circles where everyone cheers you on—no judgment, no spotlight pressure until you feel ready.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>How does the Pause-Safe Certificate Streak work?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-body">
+                <p>As you win debates and complete speaking milestones, you climb from Newcomer through Bronze, Silver, and Gold levels. If you miss a week or lose a round, your rank simply pauses safely instead of resetting.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>Can colleges outside Delhi book the University Immersion?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-body">
+                <p>Absolutely! Universities from anywhere in India can bring cohorts of 20+ students to New Delhi for customizable 2–7 day market sprints, negotiation labs, and leadership observation reports.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>How quickly can I join after submitting a form?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-body">
+                <p>You can enter the Official WhatsApp community immediately in one click, and circle allocations for Connect Circle or Fluency Coaching happen every week ahead of weekend sessions.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer reveal reveal-up">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand magnetic" data-strength="0.22">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <rect width="32" height="32" rx="9" fill="url(#footerBrandGrad)"/>
+              <path d="M9 11.5C9 10.12 10.12 9 11.5 9H20.5C21.88 9 23 10.12 23 11.5V17.5C23 18.88 21.88 20 20.5 20H14L10 23.5V20C9.45 19.65 9 18.7 9 17.5V11.5Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="13.5" cy="14.5" r="1.2" fill="#fff"/>
+              <circle cx="18.5" cy="14.5" r="1.2" fill="#fff"/>
+              <defs>
+                <linearGradient id="footerBrandGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                  <stop class="footer-brand-stop-1" stop-color="#C69C72"/>
+                  <stop class="footer-brand-stop-2" offset="1" stop-color="#EAD8C5"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>INTERACTUP</strong>
+            <small>Accelerating Potential</small>
+          </span>
+        </a>
+        <p>A national student-led community of builders, speakers, and creative minds upskilling, connecting, and growing beyond limits.</p>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <ul class="footer-links">
+          <li><a href="#pillars">Core Pillars</a></li>
+          <li><a href="#experience-hub">30s Speaker Booth</a></li>
+          <li><a href="#conversations">Chat Lounge</a></li>
+          <li><a href="#journey">4-Week Journey</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Programs</h4>
+        <ul class="footer-links">
+          <li><a href="#initiatives">All Initiatives</a></li>
+          <li><a href="#immersion">Delhi Immersion</a></li>
+          <li><a href="#portal">Application Portal</a></li>
+          <li><a href="#faq">Voices &amp; FAQ</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Partnerships &amp; Admin</h4>
+        <p class="footer-note">Have college partnership or sponsorship queries? Reach our team directly:</p>
+        <a href="https://wa.me/918383848516" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm footer-cta magnetic" data-strength="0.28">
+          Chat on WhatsApp ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 InteractUp Community. All rights reserved.</span>
+      <span>Built for students, speakers &amp; builders across India.</span>
+    </div>
+  </footer>
+
+  <!-- Floating Back-to-Top Pill -->
+  <button class="back-to-top" id="backToTopBtn" type="button" aria-label="Scroll back to top" title="Back to top">
+    ↑
+  </button>
+</body>
+</html>
