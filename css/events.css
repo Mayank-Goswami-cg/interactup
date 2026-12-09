@@ -1,0 +1,8 @@
+﻿/* =========================================================
+   EVENTS & GALLERY PAGE STYLES
+   ========================================================= */
+.events-highlight-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}

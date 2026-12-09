@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>InteractUp — Student Leadership, Public Speaking & Wellness Community</title>
   <meta name="description" content="InteractUp is a 100% free student-led leadership, public speaking, and wellness ecosystem across 45+ Indian colleges. Conquer stage fear and build lifelong circles." />
-  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600;1,700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -21,20 +21,12 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="index.css" />
-  <script src="index.js" defer></script>
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <script src="js/common.js" defer></script>
+  <script src="js/home.js" defer></script>
 </head>
 <body>
-  <!-- Custom Context-Aware Animated Cursor -->
-  <div class="custom-cursor" id="customCursor" aria-hidden="true">
-    <div class="cursor-core" id="cursorCore">
-      <svg viewBox="0 0 28 28" fill="none">
-        <path d="M4.5 3.5L23 13.2L14.2 15.4L10.6 24L4.5 3.5Z" fill="currentColor" stroke="var(--bg)" stroke-width="1.6" stroke-linejoin="round" />
-      </svg>
-    </div>
-    <div class="cursor-label" id="cursorLabel"></div>
-  </div>
-
   <!-- Unique Signature Entrance Preloader -->
   <div class="entrance-overlay" id="entranceOverlay" aria-hidden="true">
     <div class="curtain-accent curtain-accent-top"></div>
@@ -49,7 +41,7 @@
     <div class="entrance-stage">
       <div class="entrance-crest">
         <div class="crest-orbit"><span class="crest-orbit-dot"></span></div>
-        <img src="logo.png" alt="InteractUP Logo" class="entrance-logo-img" />
+        <img src="assets/logo.png" alt="InteractUP Logo" class="entrance-logo-img" />
       </div>
 
       <div class="entrance-kicker">National Student Leadership Ecosystem</div>
@@ -117,7 +109,7 @@
     <div class="container nav-inner">
       <a href="#top" class="brand" aria-label="InteractUp Home">
         <span class="brand-mark brand-logo-badge">
-          <img src="logo.png" alt="InteractUP Logo" class="brand-logo-img" />
+          <img src="assets/logo.png" alt="InteractUP Logo" class="brand-logo-img" />
         </span>
         <span class="brand-text">
           <strong>INTERACTUP</strong>
@@ -127,12 +119,12 @@
 
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="index.html" class="active" aria-current="page">Home</a>
-        <a href="about.html">About</a>
-        <a href="initiatives.html">Initiatives</a>
-        <a href="immersion.html">Immersion</a>
-        <a href="events.html">Events</a>
-        <a href="contact.html">Contact &amp; Apply</a>
-        <a href="profile.html">Profile</a>
+        <a href="pages/about.html">About</a>
+        <a href="pages/initiatives.html">Initiatives</a>
+        <a href="pages/immersion.html">Immersion</a>
+        <a href="pages/events.html">Events</a>
+        <a href="pages/contact.html">Contact &amp; Apply</a>
+        <a href="pages/profile.html">Profile</a>
       </nav>
 
       <div class="nav-actions">
@@ -164,12 +156,12 @@
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <nav class="mobile-drawer-links" aria-label="Mobile Navigation">
       <a href="index.html" class="drawer-link active" aria-current="page">Home</a>
-      <a href="about.html" class="drawer-link">About InteractUp</a>
-      <a href="initiatives.html" class="drawer-link">Initiatives &amp; Programs</a>
-      <a href="immersion.html" class="drawer-link">University Immersion</a>
-      <a href="events.html" class="drawer-link">Events &amp; Gallery</a>
-      <a href="contact.html" class="drawer-link">Contact &amp; Apply</a>
-      <a href="profile.html" class="drawer-link">Profile</a>
+      <a href="pages/about.html" class="drawer-link">About InteractUp</a>
+      <a href="pages/initiatives.html" class="drawer-link">Initiatives &amp; Programs</a>
+      <a href="pages/immersion.html" class="drawer-link">University Immersion</a>
+      <a href="pages/events.html" class="drawer-link">Events &amp; Gallery</a>
+      <a href="pages/contact.html" class="drawer-link">Contact &amp; Apply</a>
+      <a href="pages/profile.html" class="drawer-link">Profile</a>
       <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" class="btn btn-primary drawer-cta">
         Join Official WhatsApp
       </a>
@@ -976,7 +968,7 @@
       <div class="footer-brand">
         <a href="#top" class="brand magnetic" data-strength="0.22">
           <span class="brand-mark brand-logo-badge">
-            <img src="logo.png" alt="InteractUP Logo" class="brand-logo-img" />
+            <img src="assets/logo.png" alt="InteractUP Logo" class="brand-logo-img" />
           </span>
           <span class="brand-text">
             <strong>INTERACTUP</strong>
@@ -990,18 +982,18 @@
         <h4>Pages</h4>
         <ul class="footer-links">
           <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="initiatives.html">Initiatives</a></li>
-          <li><a href="events.html">Events &amp; Gallery</a></li>
-          <li><a href="profile.html">Member Profile</a></li>
+          <li><a href="pages/about.html">About Us</a></li>
+          <li><a href="pages/initiatives.html">Initiatives</a></li>
+          <li><a href="pages/events.html">Events &amp; Gallery</a></li>
+          <li><a href="pages/profile.html">Member Profile</a></li>
         </ul>
       </div>
 
       <div>
         <h4>Programs</h4>
         <ul class="footer-links">
-          <li><a href="immersion.html">Delhi Immersion</a></li>
-          <li><a href="contact.html">Application Portal</a></li>
+          <li><a href="pages/immersion.html">Delhi Immersion</a></li>
+          <li><a href="pages/contact.html">Application Portal</a></li>
           <li><a href="#experience-hub">30s Speaker Booth</a></li>
           <li><a href="#faq">Voices &amp; FAQ</a></li>
         </ul>

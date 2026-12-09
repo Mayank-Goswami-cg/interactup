@@ -1,0 +1,16 @@
+﻿/* =========================================================
+   ABOUT PAGE STYLES
+   ========================================================= */
+.committee-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  background: var(--grad-brand);
+  color: var(--on-brand);
+  margin-bottom: 1rem;
+}
