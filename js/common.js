@@ -694,8 +694,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { passive: true });
   }
 
-  /* Auto-run counters on pages without the entrance overlay */
+  /* Auto-enter & run counters on pages without the entrance overlay */
   if (!document.getElementById("entranceOverlay")) {
+    body.classList.add("is-entered");
     document.querySelectorAll(".count-up").forEach((el) => {
       const target = Number(el.dataset.target || 0);
       const suffix = el.dataset.suffix || "";

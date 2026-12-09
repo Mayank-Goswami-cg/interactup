@@ -388,9 +388,26 @@ a { color: inherit; text-decoration: none; }
   transition: transform 0.65s var(--ease), opacity 0.55s ease, box-shadow 0.3s ease, background 0.35s ease;
 }
 
-body.is-entered .navbar {
+body.is-entered .navbar,
+body:not(:has(#entranceOverlay)) .navbar {
   transform: translateY(0);
   opacity: 1;
+}
+
+/* Shared Hero Entrance Animation */
+.hero-anim {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+body.is-entered .hero-anim,
+body:not(:has(#entranceOverlay)) .hero-anim {
+  animation: heroIn 0.8s var(--ease-spring) forwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+@keyframes heroIn {
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .navbar.is-scrolled {
