@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
@@ -87,168 +87,214 @@
   </div>
 
   <main id="top">
-    <section class="subpage-hero" style="padding-bottom: 2rem;" data-section-desc="Profile Hero: Your InteractUp member identity">
+    <!-- CLEAN 2-COLUMN EDITORIAL PROFILE HERO -->
+    <section class="profile-hero" data-section-desc="Profile Hero: Member identity & streak pass">
       <div class="container">
-        <nav class="breadcrumb hero-anim" style="--delay: 40ms" aria-label="Breadcrumb">
-          <a href="../index.html">Home</a><span>/</span><span>Member Profile</span>
-        </nav>
+        <div class="profile-hero-grid">
+          <div>
+            <nav class="breadcrumb hero-anim" style="--delay: 40ms" aria-label="Breadcrumb">
+              <a href="../index.html">Home</a><span>/</span><span>Member Profile</span>
+            </nav>
 
-        <div class="profile-header-card reveal reveal-scale">
-          <div class="profile-banner"></div>
-          <div class="profile-header-body">
-            <div class="profile-top-row">
-              <div class="profile-identity">
-                <div class="profile-avatar-lg" id="profAvatar">AV</div>
-                <div>
-                  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.65rem; margin-bottom:0.25rem;">
-                    <h1 style="margin:0; font-size: clamp(1.75rem, 3vw, 2.35rem);" id="profName">Ananya Verma</h1>
-                    <span class="profile-verified-badge">✓ Verified Member</span>
-                  </div>
-                  <p style="margin:0; font-weight:600; color:var(--text);" id="profHeadline">B.Com (Hons) • Impromptu Speaker &amp; Connect Circle Host</p>
-                  <p style="margin:0.25rem 0 0; font-size:0.9rem;" id="profLocation">Delhi University • Delhi NCR Chapter • Member since 2025</p>
-                </div>
-              </div>
-
-              <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
-                <button type="button" class="btn btn-primary btn-sm" id="editProfileBtn">Edit Profile</button>
-                <a href="../index.html#experience-hub" class="btn btn-glass btn-sm">Launch 30s Booth →</a>
-              </div>
+            <div class="pill-badge hero-anim" style="--delay: 80ms">
+              <span class="pulse-dot"></span><span>Active Member • Pause-Safe Streak Enabled</span>
             </div>
 
-            <p id="profBio" style="max-width:74ch; margin-bottom:0;">
+            <div class="profile-name-row hero-anim" style="--delay: 140ms">
+              <h1 class="profile-hero-title" id="profName">Ananya Verma</h1>
+              <span class="profile-verified-badge">✓ Verified Leader</span>
+            </div>
+
+            <p class="profile-headline hero-anim" style="--delay: 190ms" id="profHeadline">
+              B.Com (Hons) • Impromptu Speaker &amp; Connect Circle Host
+            </p>
+            <p class="profile-location hero-anim" style="--delay: 220ms" id="profLocation">
+              Delhi University • Delhi NCR Chapter • Member since 2025
+            </p>
+
+            <p class="profile-bio hero-anim" style="--delay: 260ms" id="profBio">
               Started at InteractUp to overcome microphone hesitation in Mrs. Shweta Shukla’s 4-person fluency batch. Now mentoring newcomers in Connect Circle mixers, competing in weekend Mock Press arenas, and co-building student initiatives.
             </p>
 
-            <div class="meta-chips" id="profBadges">
-              <span class="meta-chip">🥈 Silver Medal Level 1</span>
-              <span class="meta-chip">🎙️ 4-Person Fluency Graduate</span>
-              <span class="meta-chip">🌿 Connect Circle Mentor</span>
-              <span class="meta-chip">🏛️ 45+ Campus Network</span>
+            <div class="profile-actions hero-anim" style="--delay: 310ms">
+              <button type="button" class="btn btn-primary" id="editProfileBtn">Edit Profile</button>
+              <a href="../index.html#experience-hub" class="btn btn-glass">Launch 30s Booth →</a>
+              <button type="button" class="btn btn-glass" id="shareProfileBtn">Copy Profile Link</button>
             </div>
+            <div class="profile-copy-toast" id="profileToast" hidden></div>
+          </div>
 
-            <div class="edit-profile-panel" id="editProfilePanel" hidden>
-              <form class="contact-form" id="editProfileForm">
-                <div class="two-col-grid">
-                  <div class="form-field">
-                    <label for="editName">Full Name</label>
-                    <input type="text" id="editName" required />
-                  </div>
-                  <div class="form-field">
-                    <label for="editHeadline">Role / Headline</label>
-                    <input type="text" id="editHeadline" required />
-                  </div>
-                  <div class="form-field">
-                    <label for="editCollege">College / Organization &amp; City Chapter</label>
-                    <input type="text" id="editCollege" required />
-                  </div>
-                  <div class="form-field">
-                    <label for="editLinkedIn">LinkedIn / Portfolio URL</label>
-                    <input type="text" id="editLinkedIn" placeholder="https://linkedin.com/in/..." />
-                  </div>
-                </div>
-                <div class="form-field">
-                  <label for="editBio">About / Bio</label>
-                  <textarea id="editBio" rows="3" required></textarea>
-                </div>
-                <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
-                  <button type="submit" class="btn btn-primary btn-sm">Save Profile Changes</button>
-                  <button type="button" class="btn btn-ghost btn-sm" id="cancelEditProfileBtn">Cancel</button>
-                </div>
-              </form>
-            </div>
-
-            <div class="profile-stats-strip">
-              <div class="profile-stat-box">
-                <strong>Silver 1</strong>
-                <span>Pause-Safe Streak Tier</span>
+          <!-- Digital Member Pass Card -->
+          <aside class="member-pass-card spotlight-card tilt-card hero-anim" style="--delay: 240ms">
+            <div class="member-pass-top">
+              <div class="profile-avatar-lg" id="profAvatar">
+                <img src="../assets/images/profile-avatar.jpg" alt="Ananya Verma" />
               </div>
-              <div class="profile-stat-box">
+              <div class="member-pass-meta">
+                <small>InteractUp Member Pass</small>
+                <strong>Silver Medal Level 1</strong>
+                <span>ID: IU-MEM-2025-0492</span>
+              </div>
+            </div>
+
+            <div class="streak-meter-box">
+              <div class="streak-meter-head">
+                <span>Progress to Gold Medal Level 2</span>
+                <span>68%</span>
+              </div>
+              <div class="streak-meter-track">
+                <div class="streak-meter-fill"></div>
+              </div>
+            </div>
+
+            <div class="pass-stats-grid">
+              <div class="pass-stat">
                 <strong>18</strong>
-                <span>Speaking Drills Completed</span>
+                <span>30s Booth Drills</span>
               </div>
-              <div class="profile-stat-box">
+              <div class="pass-stat">
                 <strong>12</strong>
                 <span>Debate &amp; Mock Press Wins</span>
               </div>
-              <div class="profile-stat-box">
+              <div class="pass-stat">
                 <strong>3</strong>
                 <span>Verified Certificates</span>
               </div>
+              <div class="pass-stat">
+                <strong>45+</strong>
+                <span>Campus Network</span>
+              </div>
             </div>
+          </aside>
+        </div>
+
+        <!-- Inline Edit Profile Studio -->
+        <div class="edit-profile-panel" id="editProfilePanel" hidden>
+          <div class="edit-profile-head">
+            <h2 style="margin:0; font-size: 1.6rem;">Edit Member <span class="serif-italic gradient-text">Profile</span></h2>
+            <button type="button" class="btn btn-ghost btn-sm" id="cancelEditProfileBtn">Close ✕</button>
           </div>
+          <form class="contact-form" id="editProfileForm">
+            <div class="two-col-grid">
+              <div class="form-field">
+                <label for="editName">Full Name</label>
+                <input type="text" id="editName" required />
+              </div>
+              <div class="form-field">
+                <label for="editHeadline">Role / Headline</label>
+                <input type="text" id="editHeadline" required />
+              </div>
+              <div class="form-field">
+                <label for="editCollege">College / Organization &amp; City Chapter</label>
+                <input type="text" id="editCollege" required />
+              </div>
+              <div class="form-field">
+                <label for="editLinkedIn">LinkedIn / Portfolio URL</label>
+                <input type="text" id="editLinkedIn" placeholder="https://linkedin.com/in/..." />
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="editBio">About / Bio</label>
+              <textarea id="editBio" rows="3" required></textarea>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+              <button type="submit" class="btn btn-primary btn-sm">Save Profile Changes</button>
+              <button type="button" class="btn btn-glass btn-sm" id="resetProfileBtn">Reset to Default</button>
+            </div>
+          </form>
         </div>
       </div>
     </section>
 
-    <section class="section" style="padding-top: 1.5rem;" data-section-desc="Profile Details: Skills, circles, credentials & log">
-      <div class="container profile-layout">
-        <div style="display:grid; gap:1.5rem;">
-          <!-- Skills & Endorsements -->
-          <article class="sub-card spotlight-card reveal reveal-left">
-            <span class="eyebrow">Growth Diagnostics</span>
-            <h2>Speaking &amp; Leadership <span class="serif-italic gradient-text">Skills</span></h2>
-            <p>Tracked across 30s Speaker Booth drills, Mock Press cross-examinations, and peer debriefs.</p>
-
-            <div class="skill-list">
-              <div>
-                <div class="skill-row-head"><span>Impromptu Speaking &amp; Pacing</span><span>92%</span></div>
-                <div class="skill-track"><div class="skill-fill" style="width:92%"></div></div>
-              </div>
-              <div>
-                <div class="skill-row-head"><span>Mock Press &amp; Composure Under Pressure</span><span>86%</span></div>
-                <div class="skill-track"><div class="skill-fill" style="width:86%"></div></div>
-              </div>
-              <div>
-                <div class="skill-row-head"><span>Structured Case Thinking</span><span>80%</span></div>
-                <div class="skill-track"><div class="skill-fill" style="width:80%"></div></div>
-              </div>
-              <div>
-                <div class="skill-row-head"><span>Active Listening &amp; Circle Facilitation</span><span>95%</span></div>
-                <div class="skill-track"><div class="skill-fill" style="width:95%"></div></div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Enrolled Circles & Initiatives -->
-          <article class="sub-card spotlight-card reveal reveal-left">
-            <span class="eyebrow">Active Tracks</span>
-            <h2>Enrolled Circles &amp; <span class="serif-italic gradient-text">Initiatives</span></h2>
-            <div style="display:grid; gap:1rem; margin-top:1rem;">
-              <div class="cert-card">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
-                  <strong>Certified Fluency Coaching (4-Person Batch)</strong>
-                  <span class="tag-pill free">Graduated</span>
-                </div>
-                <small>Mentor: Mrs. Shweta Shukla • Focus: Stage fear elimination &amp; crisp 3-point framing</small>
-              </div>
-              <div class="cert-card">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
-                  <strong>Connect Circle Wellness Mixer</strong>
-                  <span class="tag-pill free">Active Host</span>
-                </div>
-                <small>12-peer emotional wellness &amp; cross-campus support circle</small>
-              </div>
-              <div class="cert-card">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
-                  <strong>Mock Press &amp; Signal Debate Arena</strong>
-                  <span class="tag-pill pro">Weekend Squad</span>
-                </div>
-                <small>Pause-safe streak active • Next showcase this Saturday</small>
-              </div>
-            </div>
-          </article>
+    <!-- TABBED PROFILE DASHBOARD -->
+    <section class="section" style="padding-top: 1rem;" data-section-desc="Profile Dashboard: Skills, credentials & activity">
+      <div class="container">
+        <div class="profile-tabs" role="tablist" aria-label="Profile dashboard sections">
+          <button type="button" class="profile-tab active" role="tab" aria-selected="true" data-profile-tab="overview">Overview &amp; Skills</button>
+          <button type="button" class="profile-tab" role="tab" aria-selected="false" data-profile-tab="credentials">Credentials &amp; Badges</button>
+          <button type="button" class="profile-tab" role="tab" aria-selected="false" data-profile-tab="activity">Activity &amp; Goals</button>
         </div>
 
-        <div style="display:grid; gap:1.5rem;">
-          <!-- Verified Credentials -->
-          <article class="sub-card spotlight-card reveal reveal-right">
+        <!-- TAB 1: OVERVIEW & SKILLS -->
+        <div class="profile-panel active" id="panel-overview" role="tabpanel">
+          <div class="profile-stack">
+            <article class="sub-card spotlight-card reveal reveal-up">
+              <span class="eyebrow">Growth Diagnostics</span>
+              <h2>Speaking &amp; Leadership <span class="serif-italic gradient-text">Skills</span></h2>
+              <p>Tracked across 30s Speaker Booth drills, Mock Press cross-examinations, and peer debriefs.</p>
+
+              <div class="skill-list">
+                <div>
+                  <div class="skill-row-head"><span>Impromptu Speaking &amp; Pacing</span><span>92%</span></div>
+                  <div class="skill-track"><div class="skill-fill" style="width:92%"></div></div>
+                </div>
+                <div>
+                  <div class="skill-row-head"><span>Mock Press &amp; Composure Under Pressure</span><span>86%</span></div>
+                  <div class="skill-track"><div class="skill-fill" style="width:86%"></div></div>
+                </div>
+                <div>
+                  <div class="skill-row-head"><span>Structured Case Thinking</span><span>80%</span></div>
+                  <div class="skill-track"><div class="skill-fill" style="width:80%"></div></div>
+                </div>
+                <div>
+                  <div class="skill-row-head"><span>Active Listening &amp; Circle Facilitation</span><span>95%</span></div>
+                  <div class="skill-track"><div class="skill-fill" style="width:95%"></div></div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="profile-stack">
+            <article class="sub-card spotlight-card reveal reveal-up">
+              <span class="eyebrow">Active Tracks</span>
+              <h2>Enrolled <span class="serif-italic gradient-text">Circles</span></h2>
+              <div class="track-list">
+                <div class="track-item">
+                  <div class="track-top">
+                    <strong>Certified Fluency Coaching (4-Person Batch)</strong>
+                    <span class="tag-pill free">Graduated</span>
+                  </div>
+                  <small>Mentor: Mrs. Shweta Shukla • Stage fear elimination &amp; 3-point framing</small>
+                </div>
+                <div class="track-item">
+                  <div class="track-top">
+                    <strong>Connect Circle Wellness Mixer</strong>
+                    <span class="tag-pill free">Active Host</span>
+                  </div>
+                  <small>12-peer emotional wellness &amp; cross-campus support circle</small>
+                </div>
+                <div class="track-item">
+                  <div class="track-top">
+                    <strong>Mock Press &amp; Signal Debate Arena</strong>
+                    <span class="tag-pill pro">Weekend Squad</span>
+                  </div>
+                  <small>Pause-safe streak active • Next showcase this Saturday</small>
+                </div>
+              </div>
+            </article>
+
+            <article class="sub-card spotlight-card reveal reveal-up">
+              <span class="eyebrow">Connected Links</span>
+              <h3>Network &amp; <span class="serif-italic gradient-text">Channels</span></h3>
+              <div class="channel-actions">
+                <a id="profLinkedInLink" href="https://lnkd.in/dD9iUi76" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-block">LinkedIn Profile &amp; Branding ↗</a>
+                <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">Official WhatsApp Hub ↗</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- TAB 2: CREDENTIALS & BADGES -->
+        <div class="profile-panel" id="panel-credentials" role="tabpanel">
+          <article class="sub-card spotlight-card">
             <span class="eyebrow">LinkedIn-Ready Proof</span>
             <h2>Verified <span class="serif-italic gradient-text">Credentials</span></h2>
             <p>Every InteractUp milestone carries a unique verification ID for your LinkedIn featured section.</p>
 
-            <div style="display:grid; gap:0.9rem;">
+            <div class="cert-list">
               <div class="cert-card">
                 <strong>Certified Fluency &amp; Impromptu Speaking</strong>
+                <small>Issued by InteractUp • Mentor: Mrs. Shweta Shukla</small>
                 <div class="cert-id-row">
                   <span>ID: IU-2026-FL-0492</span>
                   <button type="button" class="btn btn-glass btn-sm copy-cert-btn" data-cert="IU-2026-FL-0492">Copy ID</button>
@@ -256,6 +302,7 @@
               </div>
               <div class="cert-card">
                 <strong>Silver Medal Level 1 — Debate Streak</strong>
+                <small>Issued by InteractUp • Pause-Safe Streak Arena</small>
                 <div class="cert-id-row">
                   <span>ID: IU-2026-DB-1184</span>
                   <button type="button" class="btn btn-glass btn-sm copy-cert-btn" data-cert="IU-2026-DB-1184">Copy ID</button>
@@ -263,6 +310,7 @@
               </div>
               <div class="cert-card">
                 <strong>Connect Circle Peer Facilitator</strong>
+                <small>Issued by InteractUp • Wellness &amp; Active Listening Track</small>
                 <div class="cert-id-row">
                   <span>ID: IU-2026-CC-0317</span>
                   <button type="button" class="btn btn-glass btn-sm copy-cert-btn" data-cert="IU-2026-CC-0317">Copy ID</button>
@@ -271,42 +319,72 @@
             </div>
           </article>
 
-          <!-- Recent Activity Timeline -->
-          <article class="sub-card spotlight-card reveal reveal-right">
+          <article class="sub-card spotlight-card">
+            <span class="eyebrow">Community Honors</span>
+            <h2>Earned <span class="serif-italic gradient-text">Badges</span></h2>
+            <p>Milestones unlocked through weekly participation and peer mentoring.</p>
+            <div class="meta-chips" style="margin-top:1.25rem;">
+              <span class="meta-chip">🥈 Silver Medal Level 1</span>
+              <span class="meta-chip">🎙️ 4-Person Fluency Graduate</span>
+              <span class="meta-chip">🌿 Connect Circle Mentor</span>
+              <span class="meta-chip">🏛️ 45+ Campus Network</span>
+              <span class="meta-chip">⚡ 18+ Impromptu Drills</span>
+              <span class="meta-chip">🛡️ Pause-Safe Streak Active</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- TAB 3: ACTIVITY & GOALS -->
+        <div class="profile-panel" id="panel-activity" role="tabpanel">
+          <article class="sub-card spotlight-card">
             <span class="eyebrow">Timeline</span>
             <h2>Recent <span class="serif-italic gradient-text">Activity</span></h2>
-            <div class="activity-timeline" style="margin-top:1rem;">
+            <div class="activity-timeline">
               <div class="activity-item">
                 <span class="activity-dot"></span>
                 <div>
                   <strong>Completed 30s Speaker Booth Drill</strong>
-                  <p style="margin:0.2rem 0 0; font-size:0.86rem;">Prompt: "Should AI replace entry-level interviews?" • Score: 94% fluency</p>
+                  <p>Prompt: "Should AI replace entry-level interviews?" • Score: 94% fluency</p>
                 </div>
               </div>
               <div class="activity-item">
                 <span class="activity-dot"></span>
                 <div>
                   <strong>Won Weekend Mock Press Round</strong>
-                  <p style="margin:0.2rem 0 0; font-size:0.86rem;">Advanced to Silver Medal Level 1 on the Pause-Safe Ladder</p>
+                  <p>Advanced to Silver Medal Level 1 on the Pause-Safe Ladder</p>
                 </div>
               </div>
               <div class="activity-item">
                 <span class="activity-dot"></span>
                 <div>
                   <strong>Hosted Connect Circle Mixer #14</strong>
-                  <p style="margin:0.2rem 0 0; font-size:0.86rem;">Welcomed 11 new students from DU, NMIMS, and VIT</p>
+                  <p>Welcomed 11 new students from DU, NMIMS, and VIT</p>
                 </div>
               </div>
             </div>
           </article>
 
-          <!-- Social & Account Links -->
-          <article class="sub-card spotlight-card reveal reveal-right">
-            <span class="eyebrow">Connected Links</span>
-            <h3>Network &amp; <span class="serif-italic gradient-text">Channels</span></h3>
-            <div style="display:grid; gap:0.75rem; margin-top:1rem;">
-              <a id="profLinkedInLink" href="https://lnkd.in/dD9iUi76" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-block">LinkedIn Profile &amp; Branding ↗</a>
-              <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">Official WhatsApp Hub ↗</a>
+          <article class="sub-card spotlight-card">
+            <span class="eyebrow">Personal Roadmap</span>
+            <h2>Weekly <span class="serif-italic gradient-text">Goals</span></h2>
+            <p>Check off your weekly milestones—saved automatically in your browser.</p>
+            <div class="goal-list" id="profileGoalList">
+              <label class="goal-item">
+                <input type="checkbox" data-goal="g1" checked />
+                <span>Complete 2 impromptu 30s Speaker Booth drills</span>
+              </label>
+              <label class="goal-item">
+                <input type="checkbox" data-goal="g2" />
+                <span>Attend Saturday Mock Press &amp; Debate Arena</span>
+              </label>
+              <label class="goal-item">
+                <input type="checkbox" data-goal="g3" />
+                <span>Share feedback for 3 peers in #fluency-batch</span>
+              </label>
+              <label class="goal-item">
+                <input type="checkbox" data-goal="g4" />
+                <span>Add verified InteractUp ID to LinkedIn Featured</span>
+              </label>
             </div>
           </article>
         </div>
